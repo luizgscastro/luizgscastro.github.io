@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apontamento Digital de Produção (MES) — Luiz Gustavo de Castro</title>
+<meta name="description" content="Plataforma de disciplina operacional para o chão de fábrica: registra alocação de pessoas, avanço, paradas e motivos.">
+<meta name="theme-color" content="#141821">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Apontamento Digital de Produção (MES)">
+<meta property="og:description" content="Plataforma de disciplina operacional para o chão de fábrica: registra alocação de pessoas, avanço, paradas e motivos.">
+<meta property="og:url" content="https://luizgscastro.github.io/projetos/apontamento-digital-producao.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="interno topo-interno">
+    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
+    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="case-hero" aria-labelledby="titulo-case">
+    <div class="faixa-grade" aria-hidden="true"></div>
+    <div class="esteira-brilho" aria-hidden="true"></div>
+    <div class="interno case-hero-interno">
+      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
+      <p class="case-codigo"><span class="codigo">P-07</span><span class="sobrelinha">Aplicações</span></p>
+      <h1 id="titulo-case">Apontamento Digital de Produção (MES)</h1>
+      <p class="subtitulo">Plataforma de disciplina operacional para o chão de fábrica: registra alocação de pessoas, avanço, paradas e motivos.</p>
+      <ul class="selos" aria-label="Resumo do projeto">
+        <li>Delp Engenharia</li><li>ago/2026 – set/2026</li>
+      </ul>
+    </div>
+  </section>
+  <div class="case">
+    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Fábrica precisava registrar quem trabalha em qual operação, progresso, paradas e motivos, sem planilha manual.</p></section>
+    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Plataforma web de apontamento de produção para o chão de fábrica: o planejamento publica os planos da semana, o líder aloca a equipe no tablet e registra início, pausa com motivo e fim de cada operação, e a supervisão acompanha tudo ao vivo. É construída em Next.js com React e TypeScript, sobre PostgreSQL via Prisma, com Redis e uma trilha de eventos imutável. Contribuí em três frentes. Duplicação e rateio de horas: a mesma pessoa pode atender várias ordens de produção ao mesmo tempo, e o fechamento divide os minutos produtivos entre elas pelo peso das horas previstas, sem criar nem perder minuto. Apontamento em lote: o líder corrige de uma vez vários colaboradores que ficaram sem registro, vê a lacuna de cada um no dia e grava tudo numa única transação, com as mesmas validações do apontamento individual. Linha do tempo por período: especificação e plano técnico da edição direta dos apontamentos na linha do tempo do dia e na visão por período, com auditoria de cada correção.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Apontamento em lote, do quadro à gravação</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Selecionar colaboradores</strong><span>O líder marca quem ficou sem registro no dia.</span></li><li><strong>Ver a lacuna</strong><span>Janela do turno e primeiro e último apontamento de cada um.</span></li><li><strong>Sugerir horário</strong><span>Quando a lacuna é comum a todos, o horário vem sugerido.</span></li><li><strong>Validar tudo</strong><span>Sobreposição, ordem encerrada e equipe conferidas.</span></li><li><strong>Gravar tudo ou nada</strong><span>Um item inválido recusa o lote inteiro, com o motivo.</span></li></ol></div></div><figcaption>Caminho de uma correção fictícia de vários colaboradores de uma vez. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>Toda semana, pessoas, ordens de produção e alocações chegam do ERP, e o planejamento publica os planos por semana, área e célula.</li><li>O líder abre no tablet a equipe esperada do dia e aloca cada pessoa numa ordem. Início, pausa com motivo e fim viram eventos imutáveis, gravados na mesma transação do registro.</li><li>Quando uma pessoa atende duas ou mais ordens, o líder a duplica no quadro. O apontamento aberto continua único e cada ordem extra vira uma perna com início e fim, sem mudar a regra de um apontamento aberto por pessoa.</li><li>No fechamento, os minutos produtivos são divididos em segmentos e rateados entre as ordens pelo peso das horas previstas, com arredondamento pelo maior resto. Um evento de auditoria guarda segmentos, pesos e minutos de cada ordem.</li><li>Para quem ficou sem registro, o apontamento em lote mostra a janela do turno, o primeiro e o último apontamento e a lacuna de cada pessoa, e sugere o horário quando a lacuna é comum a todos.</li><li>O lote grava tudo ou nada: sobreposição com apontamento existente, ordem encerrada ou pessoa fora da equipe recusam o lote inteiro, com a pessoa e o motivo nomeados em português.</li><li>O mapa de líderes por área e turno, usado na validação de cada item, é carregado uma vez por requisição, e não uma vez por item, para não disputar conexões do banco no pico do turno.</li><li>A supervisão acompanha o painel ao vivo, e o fechamento do dia segue para o sistema corporativo sobre a trilha de eventos.</li></ol></section>
+    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>55</strong> Commits de evolução e correção <span class="metodo metodo-medido">medido</span><span class="detalhe">Commits do autor entre 19/08 e 07/09/2026 nas frentes de duplicação e rateio de horas, apontamento em lote e linha do tempo por período.</span></li></ul><p class="qualitativo">Entregou o rateio de horas de uma pessoa entre várias ordens, com soma exata e auditoria do cálculo, e o apontamento em lote com a lacuna do dia à vista e gravação tudo ou nada. Também especificou e planejou a edição direta na linha do tempo e na visão por período.</p></section>
+    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Contribuição</strong> — Contribuí com 55 commits entre agosto e setembro de 2026: correções de duplicação e rateio de horas, apontamento em lote e linha do tempo por período. A arquitetura e a maior parte do código são de um colega.</p></section>
+    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Interface</dt><dd><ul class="stack"><li>Next.js 16</li><li>React 19</li><li>Tailwind CSS 4</li><li>shadcn/ui</li><li>hello-pangea/dnd</li><li>Recharts</li></ul><p class="uso">Telas de toque para o líder no tablet, quadro de alocação com arrastar e soltar e painéis da supervisão.</p></dd></div><div><dt>Estado e tempo real</dt><dd><ul class="stack"><li>TanStack Query</li><li>Zustand</li><li>Server-Sent Events</li><li>Redis</li></ul><p class="uso">Cache das consultas no cliente, estado local das telas e atualização ao vivo do painel da supervisão.</p></dd></div><div><dt>Dados e regras</dt><dd><ul class="stack"><li>Prisma 7</li><li>PostgreSQL</li><li>Zod</li><li>TypeScript</li></ul><p class="uso">Transações com validação nas fronteiras e trilha de eventos imutável; o rateio e o lote rodam dentro da transação de gravação.</p></dd></div><div><dt>Qualidade e testes</dt><dd><ul class="stack"><li>Vitest</li><li>Playwright</li></ul><p class="uso">Testes de integração através dos endpoints, com dublês fiéis do banco, e jornadas de ponta a ponta no navegador.</p></dd></div></dl></section>
+    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>55 commits em cerca de 3 semanas (ago–set/2026) <span class="metodo metodo-medido">medido</span></p></section>
+    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="transferencia-projetos.html"><span>← Anterior · P-06</span>Transferência de Projetos com Contexto</a><a class="proximo" href="gerador-folhas-programacao.html"><span>Próximo · P-08 →</span>Gerador de Folhas da Programação Semanal</a></nav>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="interno">
+    <p class="rodape-nome">Luiz Gustavo de Castro</p>
+    <p>Atualizado em <span class="mono">2026-10-01</span>. Cada métrica indica se é medida, estimada ou meta.</p>
+  </div>
+</footer>
+</body>
+</html>
+

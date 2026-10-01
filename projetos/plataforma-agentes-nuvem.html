@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plataforma de Agentes de IA em Nuvem — Luiz Gustavo de Castro</title>
+<meta name="description" content="Arquitetura e plano para migrar agentes especializados da estação local para nuvem com orquestração central.">
+<meta name="theme-color" content="#141821">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Plataforma de Agentes de IA em Nuvem">
+<meta property="og:description" content="Arquitetura e plano para migrar agentes especializados da estação local para nuvem com orquestração central.">
+<meta property="og:url" content="https://luizgscastro.github.io/projetos/plataforma-agentes-nuvem.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="interno topo-interno">
+    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
+    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="case-hero" aria-labelledby="titulo-case">
+    <div class="faixa-grade" aria-hidden="true"></div>
+    <div class="esteira-brilho" aria-hidden="true"></div>
+    <div class="interno case-hero-interno">
+      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
+      <p class="case-codigo"><span class="codigo">P-20</span><span class="sobrelinha">IA e agentes</span></p>
+      <h1 id="titulo-case">Plataforma de Agentes de IA em Nuvem</h1>
+      <p class="subtitulo">Arquitetura e plano para migrar agentes especializados da estação local para nuvem com orquestração central.</p>
+      <ul class="selos" aria-label="Resumo do projeto">
+        <li>Delp Engenharia</li><li>set/2026 – set/2026</li>
+      </ul>
+    </div>
+  </section>
+  <div class="case">
+    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Um sistema de múltiplos agentes rodava numa estação local, sem escala e sem compartilhar contexto.</p></section>
+    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Arquitetura e plano para levar um time de agentes de IA especialistas, que apoia a elaboração de propostas comerciais e só funcionava na estação de quem o abria, para uma plataforma web compartilhada. O desenho mantém a interface que os usuários já conhecem e troca o modo simulado do chat por uma API real. Um orquestrador próprio e determinístico controla etapas, estado, pontos de aprovação e limites de custo; cada etapa que exige raciocínio chama o modelo com contexto montado a partir dos protocolos e especialistas escritos em Markdown, que migram como arquivo, sem conversão para framework. Um banco relacional vira o sistema de registro de propostas, fatos, fila, resultados, auditoria e custo. Os scripts determinísticos, como o motor de coerência que barra uma proposta com fato pendente, são portados com teste de paridade contra a versão local. O executor de cada etapa fica atrás de um adaptador, para trocar de fornecedor de modelo sem reescrever o fluxo.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Do pedido na interface à resposta validada</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Pedido na interface</strong><span>O chat envia o pedido à API, com o mesmo contrato de antes.</span></li><li><strong>Fila persistente</strong><span>O pedido fica no banco, e um worker o reserva com prazo.</span></li><li><strong>Contexto montado</strong><span>O mapa escolhe protocolos e especialistas pelo modo e pela etapa.</span></li><li><strong>Chamada ao modelo</strong><span>Resposta em JSON, validada contra o contrato do tipo de pedido.</span></li><li><strong>Regras determinísticas</strong><span>O motor de coerência confere o resultado antes de liberar a etapa.</span></li><li><strong>Resultado e trilha</strong><span>Resposta, custo e decisões ficam registrados.</span></li></ol></div></div><figcaption>Desenho da orquestração, acompanhando um pedido fictício de consulta. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>No desenho, a interface continua a mesma para o usuário: o chat e os pedidos de processamento chamam rotas de API com os mesmos caminhos e campos que ela já usa, para não perceber a troca.</li><li>Cada pedido entra numa fila persistente no banco, com estados pendente, em processamento, concluído e falho. Um worker reserva o próximo pedido com prazo; se o prazo vence, o pedido volta, e o que falha de vez vai para a fila de falhas.</li><li>O orquestrador monta o contexto de forma determinística: um mapa define quais protocolos e especialistas entram por modo, por etapa e por palavra-chave, com orçamento de tokens e ordem de prioridade quando o orçamento estoura.</li><li>A etapa chama o modelo com o bloco fixo em cache de prefixo e pede resposta em JSON, validada contra o contrato de cada tipo de pedido antes de gravar o resultado.</li><li>Os scripts determinísticos passam a ler do banco em vez do disco, atrás de uma interface comum. O motor de coerência continua barrando a proposta com fato pendente, com relatório idêntico ao da versão local.</li><li>Uma bateria de paridade compara, por diff, a saída local com a da plataforma, e os pedidos de referência têm contexto, rótulos e fontes esperadas registrados antes da primeira rodada.</li><li>Limites por execução (iterações, tempo e custo), registro de custo por proposta, trilha de cada decisão humana, separação de documentos por cliente e por proposta e busca com limiar de relevância, que responde &#39;não tenho essa informação&#39; em vez de inventar, completam o desenho.</li><li>O ambiente de testes só aceita dados sintéticos: uma trava no código recusa qualquer proposta fora da lista de demonstração, e um teste automatizado prova a recusa.</li></ol></section>
+    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><p class="qualitativo">Especificação com escopo, critérios de sucesso, riscos e premissas; duas decisões de arquitetura registradas, sobre o runtime e o executor dos agentes; e plano técnico com tarefas por dia, estimativa de capacidade e ordem de corte. A premissa central foi verificada em máquina: o SDK de agentes carrega os protocolos em Markdown sem conversão. Frameworks de agentes de mercado foram avaliados e recusados para esta camada, porque exigiriam reescrever a regra de negócio. Uma base de estudo sobre arquitetura multiagente sustenta as escolhas.</p></section>
+    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Aplicação e API</dt><dd><ul class="stack"><li>Next.js 15</li><li>TypeScript</li></ul><p class="uso">Rotas de API com o mesmo contrato da interface existente, que passa a ser servida pela própria aplicação.</p></dd></div><div><dt>Orquestração e IA</dt><dd><ul class="stack"><li>Claude Agent SDK</li><li>Anthropic Messages API</li></ul><p class="uso">Orquestrador próprio e determinístico; o executor de etapa fica atrás de um adaptador, com contexto montado a partir dos protocolos e cache de prefixo no bloco fixo.</p></dd></div><div><dt>Dados</dt><dd><ul class="stack"><li>PostgreSQL</li><li>Prisma</li><li>pgvector</li></ul><p class="uso">Sistema de registro de propostas, fatos, fila, resultados, auditoria e custo; vetores para a busca híbrida, que combina termo exato e significado.</p></dd></div><div><dt>Conhecimento e ingestão</dt><dd><ul class="stack"><li>Markdown</li><li>Python</li></ul><p class="uso">Protocolos e especialistas versionados como arquivo; ingestão de documentos em Python, com leitura de PDF, fatiamento por seção e geração de vetores.</p></dd></div></dl></section>
+    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Análise de arquitetura em 2026-09; implementação bloqueada <span class="metodo metodo-estimado">estimado</span></p></section>
+    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="kit-base-sites.html"><span>← Anterior · P-19</span>Kit Base para Sites</a><a class="proximo" href="secretaria-ia-whatsapp.html"><span>Próximo · P-21 →</span>Secretária de IA no WhatsApp</a></nav>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="interno">
+    <p class="rodape-nome">Luiz Gustavo de Castro</p>
+    <p>Atualizado em <span class="mono">2026-10-01</span>. Cada métrica indica se é medida, estimada ou meta.</p>
+  </div>
+</footer>
+</body>
+</html>
+

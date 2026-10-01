@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistente de Hora Extra — Luiz Gustavo de Castro</title>
+<meta name="description" content="Automatiza solicitação, aprovação e divulgação semanal de hora extra com fluxos guiados no Teams.">
+<meta name="theme-color" content="#141821">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Assistente de Hora Extra">
+<meta property="og:description" content="Automatiza solicitação, aprovação e divulgação semanal de hora extra com fluxos guiados no Teams.">
+<meta property="og:url" content="https://luizgscastro.github.io/projetos/assistente-hora-extra.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="interno topo-interno">
+    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
+    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="case-hero" aria-labelledby="titulo-case">
+    <div class="faixa-grade" aria-hidden="true"></div>
+    <div class="esteira-brilho" aria-hidden="true"></div>
+    <div class="interno case-hero-interno">
+      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
+      <p class="case-codigo"><span class="codigo">P-01</span><span class="sobrelinha">Automação e low-code</span></p>
+      <h1 id="titulo-case">Assistente de Hora Extra</h1>
+      <p class="subtitulo">Automatiza solicitação, aprovação e divulgação semanal de hora extra com fluxos guiados no Teams.</p>
+      <ul class="selos" aria-label="Resumo do projeto">
+        <li>Delp Engenharia</li><li>mai/2026 – set/2026</li>
+      </ul>
+    </div>
+  </section>
+  <div class="case">
+    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>O processo de RH para hora extra era manual: planilha com macros, comunicação fragmentada entre supervisor, aprovador e colaborador, planilha de montagem semanal que desatualizava rapidamente.</p></section>
+    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Um agente no Microsoft Teams conduz o pedido de hora extra do início ao fim, e uma automação monta e divulga a programação semanal. O agente, feito no Copilot Studio, guia o supervisor com botões e um cartão adaptável por colaborador, confere cada pessoa no cadastro e grava o pedido em listas do SharePoint. Fluxos do Power Automate encontram o aprovador do setor, registram a decisão colaborador por colaborador e avisam o solicitante e cada colaborador. A programação semanal (plantão, escala, transporte e refeição) sai de uma pasta de trabalho do Excel Online movida por Office Scripts em TypeScript, com aprovação humana antes de cada envio. O mesmo agente informa o andamento de um pedido, permite ao aprovador alterar ou cancelar uma hora extra aprovada, com justificativa e trilha de auditoria, e responde dúvidas de planejamento a partir de documentos curados. A proteção de dados vem em camadas: o agente trabalha só com o identificador funcional, recusa dados sensíveis e cada público recebe apenas as abas que pode ver.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Do pedido de hora extra ao aviso de cada pessoa</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Pedido guiado</strong><span>O supervisor escolhe tipo, setor e data numa conversa com botões.</span></li><li><strong>Conferência no cadastro</strong><span>Cada colaborador é validado antes de o pedido seguir.</span></li><li><strong>Cartão por colaborador</strong><span>Horário, transporte, refeição e atividade ajustados um a um.</span></li><li><strong>Aprovação por colaborador</strong><span>O aprovador do setor decide pessoa por pessoa.</span></li><li><strong>Aviso automático</strong><span>Solicitante e colaboradores recebem a decisão.</span></li><li><strong>Programação semanal</strong><span>Montada por automação e revisada antes de cada envio.</span></li></ol></div></div><figcaption>Caminho de um pedido fictício, do supervisor à programação semanal. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>O supervisor abre o pedido no Teams e escolhe tipo, setor e data. O agente pede a quantidade de colaboradores e confere cada um no cadastro por um fluxo do Power Automate antes de seguir.</li><li>Um cartão adaptável traz uma seção por colaborador, já preenchida com o horário padrão, para ajustar início, fim, transporte, refeição, compensação e atividade. O agente monta um resumo e só envia depois da confirmação.</li><li>Um fluxo grava o pedido e as linhas de cada colaborador no SharePoint, localiza o aprovador do setor e publica o cartão de aprovação no Teams, com cópia por e-mail.</li><li>O aprovador decide colaborador por colaborador. A decisão volta ao registro e dispara o aviso ao solicitante e a cada colaborador nos quatro desfechos: aprovada, reprovada, alterada ou cancelada.</li><li>Office Scripts em TypeScript cruzam os pedidos aprovados com a alocação semanal e montam plantão, escala por rota e turno, pedidos de transporte e trocas de turno, detectadas por comparação entre semanas.</li><li>Antes de cada divulgação, uma pessoa revisa e aprova no Power Automate. Uma lista de permissão deixa na cópia enviada só as abas públicas, e a execução falha se alguma aba sensível sobrar.</li><li>O agente também informa o andamento de um pedido, deixa o aprovador alterar ou cancelar hora extra aprovada, com justificativa e auditoria, e responde dúvidas de planejamento com busca restrita a documentos curados.</li></ol></section>
+    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>44</strong> Usuários ativos <span class="metodo metodo-medido">medido</span><span class="detalhe">Pessoas que usam o agente no Teams, contadas no acompanhamento do projeto depois da liberação para um grupo inicial de 37 usuários.</span></li><li><strong>de horas para até 15 min</strong> Montagem da programação semanal <span class="metodo metodo-meta">meta</span><span class="detalhe">Critério de sucesso da automação: a montagem manual, feita em planilha com macros, passa a exigir só revisão e aprovação.</span></li><li><strong>100%</strong> Trabalho manual eliminado na divulgação semanal <span class="metodo metodo-meta">meta</span><span class="detalhe">Objetivo da especificação: nenhum lançamento manual de plantão, escala, transporte e trocas de turno, da aprovação no agente aos e-mails de cada público.</span></li><li><strong>~351</strong> Linhas de colaborador registradas nos pedidos <span class="metodo metodo-medido">medido</span><span class="detalhe">Registros acumulados nos pedidos, um por colaborador em cada pedido, contados na lista do SharePoint que guarda o detalhe das solicitações.</span></li></ul><p class="qualitativo">Entregou o ciclo de hora extra inteiro dentro do Teams: pedido guiado, aprovação por colaborador, aviso automático a cada pessoa, alteração e cancelamento com auditoria e programação semanal montada por automação, com aprovação humana antes de cada envio. As dúvidas de planejamento passaram a ser respondidas no mesmo agente.</p></section>
+    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Conversa e IA</dt><dd><ul class="stack"><li>Copilot Studio</li><li>Adaptive Cards</li><li>Power Fx</li><li>Microsoft Teams</li></ul><p class="uso">Conduz o pedido com botões e cartões, valida cada resposta e busca respostas de planejamento só em documentos curados, com moderação reforçada nesse tópico.</p></dd></div><div><dt>Automação</dt><dd><ul class="stack"><li>Power Automate</li><li>Microsoft Approvals</li><li>Outlook</li></ul><p class="uso">Grava os pedidos, localiza o aprovador do setor, registra a decisão por colaborador e envia avisos e divulgações depois da aprovação humana.</p></dd></div><div><dt>Dados</dt><dd><ul class="stack"><li>SharePoint Online</li><li>Excel Online</li><li>Power Query</li></ul><p class="uso">Listas do SharePoint guardam pedidos, decisões e auditoria; planilhas do Excel Online trazem cadastro, alocação semanal e rotas.</p></dd></div><div><dt>Scripts</dt><dd><ul class="stack"><li>Office Scripts (TypeScript)</li><li>Python</li><li>openpyxl</li></ul><p class="uso">Office Scripts montam plantão, escala e trocas de turno dentro da pasta de trabalho; o Python gera a estrutura dessa pasta de trabalho.</p></dd></div><div><dt>Engenharia</dt><dd><ul class="stack"><li>YAML (definição do agente)</li><li>Git</li></ul><p class="uso">O agente fica versionado em YAML e sobe por um ciclo fixo de sincronizar, editar, enviar e publicar, com uma lição registrada a cada erro resolvido.</p></dd></div></dl></section>
+    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>28 tópicos no Copilot Studio e 20 fluxos, em cerca de 5 meses (mai–set/2026) <span class="metodo metodo-medido">medido</span></p></section>
+    <nav class="case-navegacao" aria-label="Outros projetos"><a class="proximo" href="hub-lideranca-producao.html"><span>Próximo · P-02 →</span>Hub da Liderança de Produção</a></nav>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="interno">
+    <p class="rodape-nome">Luiz Gustavo de Castro</p>
+    <p>Atualizado em <span class="mono">2026-10-01</span>. Cada métrica indica se é medida, estimada ou meta.</p>
+  </div>
+</footer>
+</body>
+</html>
+

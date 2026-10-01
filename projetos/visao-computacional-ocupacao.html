@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visão Computacional para Ocupação Fabril — Luiz Gustavo de Castro</title>
+<meta name="description" content="Serviço que lê câmeras da fábrica e informa, sem identificar ninguém, ocupação por área, movimento e tempo sem atividade.">
+<meta name="theme-color" content="#141821">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Visão Computacional para Ocupação Fabril">
+<meta property="og:description" content="Serviço que lê câmeras da fábrica e informa, sem identificar ninguém, ocupação por área, movimento e tempo sem atividade.">
+<meta property="og:url" content="https://luizgscastro.github.io/projetos/visao-computacional-ocupacao.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="interno topo-interno">
+    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
+    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="case-hero" aria-labelledby="titulo-case">
+    <div class="faixa-grade" aria-hidden="true"></div>
+    <div class="esteira-brilho" aria-hidden="true"></div>
+    <div class="interno case-hero-interno">
+      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
+      <p class="case-codigo"><span class="codigo">P-15</span><span class="sobrelinha">IA e agentes</span></p>
+      <h1 id="titulo-case">Visão Computacional para Ocupação Fabril</h1>
+      <p class="subtitulo">Serviço que lê câmeras da fábrica e informa, sem identificar ninguém, ocupação por área, movimento e tempo sem atividade.</p>
+      <ul class="selos" aria-label="Resumo do projeto">
+        <li>Delp Engenharia</li><li>jul/2026 – set/2026</li>
+      </ul>
+    </div>
+  </section>
+  <div class="case">
+    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Liderança de produção precisava saber ocupação de áreas da fábrica em tempo real para alocar recursos e detectar gargalos.</p></section>
+    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Serviço em Python que transforma as câmeras que a fábrica já tem em indicadores de ocupação, sem identificar ninguém. Ele informa quantas pessoas há em cada área, quanto se movimentam, quanto tempo a área fica sem atividade e quanto da ocupação está no posto de trabalho ou só de passagem. A leitura é periódica e acontece em horário de trabalho: a cada ciclo, o serviço captura quadros das câmeras escolhidas, conta pessoas com um detector pré-treinado (YOLOv4 no OpenCV DNN) e mede o movimento pela forma das manchas, não pela quantidade de pixels, numa janela de alguns segundos. Zonas desenhadas por câmera num editor no navegador separam posto de trabalho, passagem e isolamento. O resultado sai agregado por área e por hora, num relatório diário em HTML e numa tabela em CSV pronta para o Power BI. A privacidade é regra de arquitetura: os relatórios não têm dado individual, câmera saturada entra como “sem medição” e nunca com número, quadro de referência só é salvo com a área vazia e imagem usada fora do serviço recebe desfoque global, que não depende do detector.</p></section>
+    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>Tarefas agendadas disparam a coleta em horário de trabalho nas câmeras escolhidas; se o processo cair, a repetição agendada religa a coleta sozinha, sem ninguém olhando.</li><li>Em cada ciclo, o serviço captura uma sequência curta de quadros por câmera e descarta amostra congelada (quadros idênticos), para o decodificador não simular área sem movimento.</li><li>O detector YOLOv4, pré-treinado e rodando no OpenCV DNN, conta as pessoas de cada quadro. O movimento é medido pela forma: abertura morfológica e componentes conexas separam pessoa de ruído de compressão.</li><li>O tempo sem movimento usa uma janela de alguns segundos, e não um instante, para quem trabalha quase imóvel — como na solda — não aparecer como ocioso.</li><li>Zonas poligonais por câmera, desenhadas num editor no navegador, classificam cada detecção em posto de trabalho, passagem ou isolamento; a versão das zonas vai em cada linha do registro.</li><li>A agregação soma por área e por hora, nunca por pessoa. Câmera saturada entra como “sem medição”, e uma análise de sensibilidade diz se o número é estável, sensível ou instável para decisão.</li><li>Saem um relatório diário em HTML, uma tabela em CSV pronta para o Power BI e um portal de navegação que mostra a cobertura de cada câmera.</li><li>Toda hipótese nova passa por medição desenhada para poder reprovar: gabarito anotado à mão, conjunto separado por câmera e por dia e piso de acerto definido antes do teste.</li></ol></section>
+    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>~0,8</strong> Recall do detector de pessoas <span class="metodo metodo-medido">medido</span><span class="detalhe">Fração das pessoas visíveis em primeiro e médio plano que o detector encontrou, numa amostra pequena de quadros da fábrica em operação, com as pessoas contadas na imagem. A maior perda é quem solda com o arco aceso.</span></li><li><strong>62,2% (piso definido: 68,1%)</strong> Classificação de atividade (macro-F1) <span class="metodo metodo-medido">medido</span><span class="detalhe">Ficou abaixo do piso definido antes do teste. A curva de aprendizado mostrou que mais dados não resolveriam, e a classificação saiu da entrega, que ficou só com indicadores agregados por área.</span></li><li><strong>26%</strong> Detecção de solda por posto (precisão) <span class="metodo metodo-medido">medido</span><span class="detalhe">Precisão das detecções de arco de solda atribuídas a cada posto, julgadas uma a uma. O clarão do arco apaga o contorno de quem solda; a presença de solda na área continua detectável, a hora por posto não.</span></li><li><strong>teste de ~2 h no lugar de ~3 semanas de coleta</strong> Coleta evitada <span class="metodo metodo-estimado">estimado</span><span class="detalhe">Um teste de cerca de 2 horas mostrou, pela curva de aprendizado, que mais dias de coleta não salvariam a classificação por pessoa, o que poupou cerca de 3 semanas de coleta.</span></li></ul><p class="qualitativo">Ocupação e movimento por área, tempo sem atividade e separação entre quem está no posto e quem só está de passagem, em relatório diário agregado. As duas perguntas mais ambiciosas — classificação de atividade e horas de solda por posto — foram construídas, medidas contra critério definido antes e retiradas da entrega, com a evidência registrada.</p></section>
+    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Visão computacional</dt><dd><ul class="stack"><li>OpenCV 4.13 (DNN)</li><li>YOLOv4</li><li>Morfologia e componentes conexas</li></ul><p class="uso">Conta pessoas e mede movimento pela forma das manchas, separando gente de ruído de compressão.</p></dd></div><div><dt>Classificação</dt><dd><ul class="stack"><li>MobileNetV2 (ONNX)</li><li>scikit-learn 1.9.0</li></ul><p class="uso">Extrator de características e classificador do teste de atividade, medido e retirado da entrega por não atingir o piso.</p></dd></div><div><dt>Coleta e agregação</dt><dd><ul class="stack"><li>Python 3.14</li><li>NumPy 2.5.1</li><li>Tarefas agendadas</li><li>Editor de zonas no navegador</li></ul><p class="uso">Coleta periódica com auto-recuperação, zonas por câmera e agregação por área e por hora.</p></dd></div><div><dt>Relatório</dt><dd><ul class="stack"><li>HTML</li><li>CSV</li></ul><p class="uso">Relatório diário, portal de cobertura e tabela de ocupação pronta para o Power BI.</p></dd></div><div><dt>Validação</dt><dd><ul class="stack"><li>Gabarito anotado à mão</li><li>Holdout por câmera e por dia</li><li>Análise de sensibilidade</li></ul><p class="uso">Medição desenhada para reprovar: piso definido antes, conjunto separado e veredito sobre a estabilidade do número.</p></dd></div></dl></section>
+    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>~15 h planejadas para o piloto de set/2026 <span class="metodo metodo-estimado">estimado</span></p></section>
+    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="transcritor-local-audio.html"><span>← Anterior · P-14</span>Transcritor Local de Áudio</a><a class="proximo" href="agente-whatsapp-academias.html"><span>Próximo · P-16 →</span>Agente de IA para Academias no WhatsApp</a></nav>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="interno">
+    <p class="rodape-nome">Luiz Gustavo de Castro</p>
+    <p>Atualizado em <span class="mono">2026-10-01</span>. Cada métrica indica se é medida, estimada ou meta.</p>
+  </div>
+</footer>
+</body>
+</html>
+

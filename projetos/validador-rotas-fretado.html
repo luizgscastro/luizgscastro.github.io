@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validador de Endereços e Rotas de Fretado — Luiz Gustavo de Castro</title>
+<meta name="description" content="Sistema que normaliza e localiza endereços, aloca melhor rota de fretado com regra de confiança.">
+<meta name="theme-color" content="#141821">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Validador de Endereços e Rotas de Fretado">
+<meta property="og:description" content="Sistema que normaliza e localiza endereços, aloca melhor rota de fretado com regra de confiança.">
+<meta property="og:url" content="https://luizgscastro.github.io/projetos/validador-rotas-fretado.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="interno topo-interno">
+    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
+    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="case-hero" aria-labelledby="titulo-case">
+    <div class="faixa-grade" aria-hidden="true"></div>
+    <div class="esteira-brilho" aria-hidden="true"></div>
+    <div class="interno case-hero-interno">
+      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
+      <p class="case-codigo"><span class="codigo">P-05</span><span class="sobrelinha">Dados e BI</span></p>
+      <h1 id="titulo-case">Validador de Endereços e Rotas de Fretado</h1>
+      <p class="subtitulo">Sistema que normaliza e localiza endereços, aloca melhor rota de fretado com regra de confiança.</p>
+      <ul class="selos" aria-label="Resumo do projeto">
+        <li>Delp Engenharia</li><li>jul/2026 – ago/2026</li>
+      </ul>
+    </div>
+  </section>
+  <div class="case">
+    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>RH e Logística alocavam colaboradores em rotas manualmente: endereços em formatos variados, cálculo de distância visual, risco de erro.</p></section>
+    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Sistema que indica a rota de fretado de cada colaborador a partir do endereço residencial, com uma régua de confiança que aponta o que precisa de conferência. Ele troca um conjunto de scripts pontuais por um produto com histórico, cache e perfis de entrada declarativos. O núcleo é um pipeline em Python em camadas — ingestão, normalização, geocodificação, consistência, rotas e saída — com uma única dependência externa, o openpyxl; configuração em TOML, banco SQLite e HTTP usam a biblioteca padrão. Duas interfaces finas usam o mesmo núcleo: uma tela web em Streamlit para RH e logística e uma linha de comando para automação. A logística importa a planilha de rotas, que fica versionada; o RH envia a lista de colaboradores e baixa a planilha unificada com rota indicada, segunda opção, distância, confiança e status. Um layout novo de arquivo vira um perfil TOML, sem código novo. Cada execução fica registrada para comparar ciclos e auditar. A proteção do dado pessoal faz parte do desenho: dados fora do versionamento, saída opcional sem nome, retenção que apaga histórico e planilhas antigas e decisão final sempre humana.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Da lista de colaboradores à rota indicada</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Importar rotas</strong><span>A logística carrega a planilha de rotas, que fica versionada.</span></li><li><strong>Enviar colaboradores</strong><span>O RH envia a lista com endereço pela tela ou pela linha de comando.</span></li><li><strong>Normalizar endereços</strong><span>Acentos, erros de digitação e duplicados resolvidos antes da consulta.</span></li><li><strong>Localizar</strong><span>CEP e coordenadas em camadas, com cache: só endereço novo vai à rede.</span></li><li><strong>Conferir o município</strong><span>Bairro homônimo de outra cidade é corrigido.</span></li><li><strong>Indicar a rota</strong><span>Rota mais próxima, segunda opção e confiança.</span></li><li><strong>Sinalizar</strong><span>CONFERIR ou FORA DE COBERTURA quando precisa de olhar humano.</span></li></ol></div></div><figcaption>Caminho de um ciclo fictício, da planilha de rotas ao status de cada pessoa. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>A logística importa a planilha de rotas; o sistema lê os pontos de embarque de todas as abas, localiza cada um e grava uma nova versão ativa, mantendo as anteriores para reprocessar um mês antigo.</li><li>O RH envia a lista de colaboradores pela tela web ou pela linha de comando; o perfil TOML do layout valida o cabeçalho e falha com mensagem clara se faltar coluna.</li><li>A normalização interpreta logradouro, número, bairro, cidade e CEP, corrige acentos e erros de digitação e remove registros duplicados antes de qualquer consulta.</li><li>A geocodificação busca o endereço oficial do CEP no ViaCEP e as coordenadas no Nominatim, em camadas (rua e número, rua, bairro, cidade), com cache em SQLite: só endereço inédito vai à rede, sem nome nem matrícula.</li><li>A checagem de consistência compara a coordenada com o município e corrige bairro homônimo localizado em outra cidade, regra que nasceu de erros reais de localização.</li><li>A atribuição escolhe a rota mais próxima, a segunda opção e a confiança; empate, endereço impreciso ou CEP divergente viram CONFERIR, e endereço longe de qualquer rota vira FORA DE COBERTURA.</li><li>A planilha em Excel marca o que mudou desde o último ciclo (novo ou rota alterada), e o comando de comparação classifica cada divergência por causa provável.</li><li>A retenção apaga execuções antigas junto com as planilhas e os logs que elas geraram, aponta planilhas órfãs e simula o que sairia antes de apagar.</li></ol></section>
+    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>93,97%</strong> Concordância com a versão anterior <span class="metodo metodo-medido">medido</span><span class="detalhe">Colaboradores que receberam a mesma rota que na planilha anterior. A diferença vem de empates entre rotas equivalentes e de coordenadas corrigidas; a versão antiga desempatava por um efeito colateral da ordem de leitura.</span></li><li><strong>100%</strong> Divergências explicadas <span class="metodo metodo-medido">medido</span><span class="detalhe">Cada divergência em relação à versão anterior foi classificada por causa provável: empate técnico, empate exato, ponto mais próximo, ponto mais distante ou coordenada corrigida.</span></li><li><strong>~1 min contra 40 min</strong> Execução incremental <span class="metodo metodo-medido">medido</span><span class="detalhe">Com cache persistente, só endereço inédito vai à rede. Reprocessar um arquivo com poucos endereços novos leva cerca de 1 minuto, contra cerca de 40 do processo anterior.</span></li><li><strong>152 testes</strong> Testes automatizados <span class="metodo metodo-medido">medido</span><span class="detalhe">Suíte em unittest que roda sem acesso à rede: normalização, rotas, consistência, ingestão, retenção, comparação, configuração, linha de comando e pipeline de ponta a ponta. Um teste prova que o bloqueio de rede funciona.</span></li><li><strong>7</strong> Erros reais de localização tratados <span class="metodo metodo-medido">medido</span><span class="detalhe">Casos reais de endereço localizado no município errado, como bairro homônimo em outra cidade. Deles nasceu a checagem por município, que virou etapa padrão do pipeline, com caso de teste.</span></li></ul><p class="qualitativo">Planilha unificada com rota indicada, segunda opção, distância, confiança e status para cada colaborador, gerada pela tela web ou pela linha de comando, com histórico por execução, comparação entre ciclos e retenção de dados pessoais. Layout novo de arquivo entra só com um perfil de configuração, sem programar.</p></section>
+    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Núcleo e dados</dt><dd><ul class="stack"><li>Python 3.11+ (testado em 3.14)</li><li>openpyxl 3.1+</li><li>SQLite</li><li>TOML (tomllib)</li></ul><p class="uso">Pipeline em camadas com uma única dependência externa; o banco guarda cache, versões das rotas e o histórico de cada execução.</p></dd></div><div><dt>Interfaces</dt><dd><ul class="stack"><li>Streamlit 1.60</li><li>argparse (linha de comando)</li></ul><p class="uso">Tela web para RH e logística e linha de comando para automação, as duas sobre o mesmo núcleo.</p></dd></div><div><dt>Geolocalização</dt><dd><ul class="stack"><li>ViaCEP</li><li>Nominatim/OpenStreetMap</li><li>urllib com cache e limite de taxa</li></ul><p class="uso">Endereço oficial do CEP e coordenadas em camadas, com cache persistente e respeito ao limite de uso dos serviços.</p></dd></div><div><dt>Entrada de arquivos</dt><dd><ul class="stack"><li>openpyxl</li><li>python-docx</li><li>CSV e JSON</li></ul><p class="uso">Lê planilha, CSV, JSON e tabela em Word conforme o perfil declarado de cada layout.</p></dd></div><div><dt>Qualidade e testes</dt><dd><ul class="stack"><li>unittest</li><li>Testes de contrato dos provedores</li><li>Ponta a ponta sem rede</li></ul><p class="uso">Testes que rodam sem rede, contratos com respostas gravadas dos provedores e um caso para cada regra criada a partir de erro real.</p></dd></div></dl></section>
+    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>9 commits em 5 dias (2026-07-30 a 2026-08-03) + edições até 2026-09-10 <span class="metodo metodo-medido">medido</span></p></section>
+    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="assistente-conhecimento-pcp.html"><span>← Anterior · P-04</span>Assistente de Conhecimento de PCP e Engenharia</a><a class="proximo" href="transferencia-projetos.html"><span>Próximo · P-06 →</span>Transferência de Projetos com Contexto</a></nav>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="interno">
+    <p class="rodape-nome">Luiz Gustavo de Castro</p>
+    <p>Atualizado em <span class="mono">2026-10-01</span>. Cada métrica indica se é medida, estimada ou meta.</p>
+  </div>
+</footer>
+</body>
+</html>
+

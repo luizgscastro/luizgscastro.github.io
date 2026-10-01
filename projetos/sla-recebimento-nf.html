@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle de SLA do Recebimento de NF — Luiz Gustavo de Castro</title>
+<meta name="description" content="Sistema que substitui planilha no recebimento de NF do almoxarifado; mede tempo portaria → liberação.">
+<meta name="theme-color" content="#141821">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Controle de SLA do Recebimento de NF">
+<meta property="og:description" content="Sistema que substitui planilha no recebimento de NF do almoxarifado; mede tempo portaria → liberação.">
+<meta property="og:url" content="https://luizgscastro.github.io/projetos/sla-recebimento-nf.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="interno topo-interno">
+    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
+    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="case-hero" aria-labelledby="titulo-case">
+    <div class="faixa-grade" aria-hidden="true"></div>
+    <div class="esteira-brilho" aria-hidden="true"></div>
+    <div class="interno case-hero-interno">
+      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
+      <p class="case-codigo"><span class="codigo">P-18</span><span class="sobrelinha">Aplicações</span></p>
+      <h1 id="titulo-case">Controle de SLA do Recebimento de NF</h1>
+      <p class="subtitulo">Sistema que substitui planilha no recebimento de NF do almoxarifado; mede tempo portaria → liberação.</p>
+      <ul class="selos" aria-label="Resumo do projeto">
+        <li>Delp Engenharia</li><li>mai/2026 – set/2026</li>
+      </ul>
+    </div>
+  </section>
+  <div class="case">
+    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Almoxarifado recebia NF sem rastreamento visual, tempos indeterminados, solicitantes não sabiam quando produto chegaria.</p></section>
+    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Sistema web que acompanha cada nota fiscal da chegada do veículo na portaria até a saída, com cronômetro de SLA, trilha de auditoria e aviso automático ao solicitante. A portaria lê a DANFE, e o sistema completa fornecedor, ordem de compra e solicitante a partir de um catálogo de notas que a integração com o sistema de gestão mantém atualizado. A liderança do almoxarifado libera ou reprova numa fila por ordem de chegada, com semáforo por categoria de material, e a conferência registra as ordens de compra antes de finalizar. Uma máquina de estados controla cada transição com controle de versão, para que duas pessoas não peguem a mesma nota, e cada perfil (portaria, liderança, conferência e administração) vê só o que lhe cabe, sempre dentro da própria unidade. A auditoria é protegida no próprio banco contra alteração. Os dados pessoais se limitam ao que a portaria e o aviso exigem, e cada solicitante recebe só as próprias notas. Uma TV mostra a fila sem permitir ação, e uma view de indicadores leva os tempos ao Power BI.</p><figure class="ilustracao ilustracao-painel"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Painel do almoxarifado: SLA de liberação</span></div><div class="janela-corpo"><dl class="painel-indicadores"><div><dt>Chegadas hoje</dt><dd>20</dd></div><div><dt>Aguardando liberação</dt><dd>4</dd></div><div><dt>Em conferência</dt><dd>3</dd></div><div><dt>Fora do prazo</dt><dd>1</dd></div></dl><ul class="painel-barras"><li><span class="barra-rotulo">Matéria-prima</span><span class="barra-trilha" aria-hidden="true"><span class="barra" style="width:70%"></span></span><span class="barra-valor">70</span></li><li><span class="barra-rotulo">Insumos</span><span class="barra-trilha" aria-hidden="true"><span class="barra" style="width:50%"></span></span><span class="barra-valor">50</span></li><li><span class="barra-rotulo">Embalagens</span><span class="barra-trilha" aria-hidden="true"><span class="barra" style="width:40%"></span></span><span class="barra-valor">40</span></li><li><span class="barra-rotulo">Manutenção</span><span class="barra-trilha" aria-hidden="true"><span class="barra" style="width:30%"></span></span><span class="barra-valor">30</span></li><li><span class="barra-rotulo">Escritório</span><span class="barra-trilha" aria-hidden="true"><span class="barra" style="width:20%"></span></span><span class="barra-valor">20</span></li></ul></div></div><figcaption>Visão do dia com o semáforo de SLA. As barras mostram quanto do prazo cada categoria de material consumiu, em média. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>A portaria lê a DANFE com leitor ou câmera. O sistema procura a nota no catálogo integrado e preenche fornecedor, CNPJ, ordem de compra e solicitante; nota fora do catálogo é digitada, sem travar a chegada.</li><li>O registro da chegada dispara o cronômetro. O prazo vem da categoria do material, e o semáforo fica verde até 80% do prazo, amarelo até 100% e vermelho a partir daí, com o cronômetro rodando no navegador.</li><li>A liderança do almoxarifado trabalha numa fila por ordem de chegada: libera com local de destino obrigatório ou reprova com motivo. O cronômetro para na decisão, e o tempo de SLA fica gravado.</li><li>Cada transição passa pela máquina de estados com controle de versão: se dois conferentes tentam pegar a mesma nota, só um consegue, e a tela do outro se recupera sem perder dados.</li><li>A conferência registra uma ou mais ordens de compra, confirma o certificado de matéria-prima quando a categoria exige e finaliza ou marca pendência com motivo. Sem ordem de compra vinculada, a nota não fecha.</li><li>Na finalização, cada solicitante recebe um e-mail só com as próprias notas e ordens de compra, inclusive no resumo do fim do dia.</li><li>Toda mudança de status entra numa trilha de auditoria que o banco impede de alterar ou apagar. A TV do almoxarifado atualiza a fila sozinha, e a view de indicadores entrega minutos até a liberação, ciclo total e estouro de SLA.</li></ol></section>
+    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>~20 chegadas/dia</strong> Volume dimensionado por unidade <span class="metodo metodo-estimado">estimado</span><span class="detalhe">Estimativa de volume que orientou a atualização das filas por consulta periódica e o processamento direto das importações, sem fila dedicada.</span></li><li><strong>~10,5 mil</strong> Notas no catálogo integrado <span class="metodo metodo-medido">medido</span><span class="detalhe">Notas fiscais entregues pela integração com o sistema de gestão e usadas no preenchimento automático da portaria.</span></li></ul><p class="qualitativo">Primeira versão usada numa filial e especificação consolidada da nova versão: fluxo de negócio, perfis e permissões, máquina de estados, regras de SLA, modelo de dados, contrato da integração, telas e critérios de aceite. Entre eles: toda chegada registrada no sistema, cronômetro visível logo após o registro, aviso ao solicitante no mesmo dia útil e nenhuma nota finalizada sem ordem de compra.</p></section>
+    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Interface</dt><dd><ul class="stack"><li>Next.js 15</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>PWA</li></ul><p class="uso">Telas por perfil: portaria no tablet, instalável como aplicativo; liderança e administração no computador; TV em modo escuro, só leitura.</p></dd></div><div><dt>Back-end e dados</dt><dd><ul class="stack"><li>Prisma</li><li>PostgreSQL</li><li>Zod</li><li>TanStack Query</li></ul><p class="uso">Máquina de estados com controle de versão, regras de SLA, isolamento por unidade e auditoria protegida por trigger; filas atualizadas por consulta a cada poucos segundos.</p></dd></div><div><dt>Integração</dt><dd><ul class="stack"><li>T-SQL</li><li>PowerShell</li><li>API REST</li></ul><p class="uso">Rotina que envia o catálogo de notas do sistema de gestão em lotes, com importação idempotente pela chave da DANFE.</p></dd></div><div><dt>Qualidade e testes</dt><dd><ul class="stack"><li>Vitest</li><li>Playwright</li></ul><p class="uso">Testes de domínio, de rotas e ponta a ponta do fluxo da chegada à saída, incluindo concorrência entre conferentes e isolamento entre unidades.</p></dd></div><div><dt>Indicadores</dt><dd><ul class="stack"><li>Power BI</li></ul><p class="uso">View somente leitura com minutos até a liberação, ciclo total, estouro de SLA, categoria e fornecedor.</p></dd></div></dl></section>
+    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>~11 semanas a ~50% dedicação + 2 semanas de hipercuidado <span class="metodo metodo-estimado">estimado</span></p></section>
+    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="solicitacoes-qualidade.html"><span>← Anterior · P-17</span>Canal de Solicitações da Qualidade</a><a class="proximo" href="kit-base-sites.html"><span>Próximo · P-19 →</span>Kit Base para Sites</a></nav>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="interno">
+    <p class="rodape-nome">Luiz Gustavo de Castro</p>
+    <p>Atualizado em <span class="mono">2026-10-01</span>. Cada métrica indica se é medida, estimada ou meta.</p>
+  </div>
+</footer>
+</body>
+</html>
+

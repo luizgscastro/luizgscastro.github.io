@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site para Academia — Luiz Gustavo de Castro</title>
+<meta name="description" content="Site de academia que leva visitante ao WhatsApp; prototipado com design responsivo.">
+<meta name="theme-color" content="#141821">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Site para Academia">
+<meta property="og:description" content="Site de academia que leva visitante ao WhatsApp; prototipado com design responsivo.">
+<meta property="og:url" content="https://luizgscastro.github.io/projetos/site-academia.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="interno topo-interno">
+    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
+    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="case-hero" aria-labelledby="titulo-case">
+    <div class="faixa-grade" aria-hidden="true"></div>
+    <div class="esteira-brilho" aria-hidden="true"></div>
+    <div class="interno case-hero-interno">
+      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
+      <p class="case-codigo"><span class="codigo">P-23</span><span class="sobrelinha">Aplicações</span></p>
+      <h1 id="titulo-case">Site para Academia</h1>
+      <p class="subtitulo">Site de academia que leva visitante ao WhatsApp; prototipado com design responsivo.</p>
+      <ul class="selos" aria-label="Resumo do projeto">
+        <li>Projeto pessoal</li><li>desde set/2026</li>
+      </ul>
+    </div>
+  </section>
+  <div class="case">
+    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Academia necessitava presença web para mostrar serviços e direcionar visitante para contato.</p></section>
+    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Site institucional para academia feito para transformar visita em conversa no WhatsApp, rápido no celular. A abertura é uma cena de rolagem com painéis de informação, parallax em três planos e chamada magnética para o contato, com versão estática para quem usa movimento reduzido e conteúdo completo sem JavaScript. Todo contato passa por um único módulo: os botões chamam uma interface comum que monta o link do WhatsApp a partir de um modelo de mensagem com a página e o plano de origem. Trocar o link por um agente de IA no canal oficial é mudar esse módulo e uma variável de ambiente, sem tocar componentes. O site é gerado como HTML estático, sem banco nem login, o que reduz custo, superfície de ataque e dados pessoais guardados. Cores vivem só em tokens de tema, e todo conteúdo fictício leva uma tarja listrada impossível de ignorar.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Da abertura do site à conversa com a academia</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Abertura sem espera</strong><span>Título e chamada visíveis logo, sem tela de carregamento.</span></li><li><strong>Cena e painéis</strong><span>Horários e modalidades em painéis; versão estática com movimento reduzido.</span></li><li><strong>Chamada para contato</strong><span>O botão usa o módulo único de contato, com página e plano de origem.</span></li><li><strong>Mensagem pronta</strong><span>O WhatsApp abre com o texto: quero agendar uma visita, vim pela página inicial.</span></li><li><strong>Atendimento</strong><span>A equipe da academia responde; o site não guarda dado pessoal.</span></li></ol></div></div><figcaption>Jornada fictícia de um visitante no celular. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>No celular, título e chamada para o WhatsApp aparecem logo, sem tela de carregamento, e o HTML estático já traz todo o conteúdo, inclusive sem JavaScript.</li><li>No computador, a rolagem conduz uma cena fixa com painéis de horários e modalidades; parallax e efeito de cursor só ligam com mouse, a partir de 768 px.</li><li>Com movimento reduzido ativado no sistema, a cena vira uma composição estática com o mesmo texto e a mesma chamada.</li><li>Todo botão de contato chama uma interface única que devolve o link do WhatsApp com mensagem pronta, incluindo página e plano de origem. Nenhum componente conhece o endereço do WhatsApp, e uma checagem no código garante isso.</li><li>O contrato de contato inclui o evento de intenção de contato para o analytics, enviado só com consentimento e sem dado pessoal; sem consentimento, o link funciona e nada é registrado.</li><li>Cores, tipografia e espaçamentos vivem em tokens de tema, sem cor solta em componente. A abertura tem duas intensidades de painel, alternáveis na tela, para escolher a direção visual vendo em movimento.</li><li>Um script captura evidências em 390, 768 e 1440 px, nos dois níveis de painel, sem JavaScript e com movimento reduzido, e outro confere o orçamento de JavaScript.</li></ol></section>
+    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>≥ 90</strong> Nota Lighthouse no celular (desempenho, acessibilidade, boas práticas e SEO) <span class="metodo metodo-meta">meta</span><span class="detalhe">Meta definida na especificação para as quatro categorias do Lighthouse, medidas em celular com rede móvel lenta emulada.</span></li><li><strong>WCAG 2.2 AA</strong> Conformidade de acessibilidade <span class="metodo metodo-meta">meta</span><span class="detalhe">Nível exigido para o site: contraste AA nos tokens, navegação por teclado com foco visível e alvos de toque adequados no celular.</span></li></ul><p class="qualitativo">Entregue a abertura completa do site: cena de rolagem, painéis de informação, chamada para o WhatsApp pelo módulo único de contato e versão estática para movimento reduzido, com evidências em três larguras. A especificação cobre páginas, design system, SEO com dados estruturados, pipeline de mídia, consentimento de analytics e critérios de aceite de desempenho, acessibilidade e conteúdo.</p></section>
+    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Interface</dt><dd><ul class="stack"><li>Next.js 16.3.5</li><li>React 19.2.8</li><li>TypeScript 5 (strict)</li><li>Tailwind CSS 4</li></ul><p class="uso">Site gerado como HTML estático, com tokens de tema, cena de rolagem e animações leves, sem banco nem login.</p></dd></div><div><dt>Contato</dt><dd><ul class="stack"><li>Módulo de contato próprio</li><li>Link do WhatsApp</li></ul><p class="uso">Interface única que monta o link com mensagem pronta e isola o canal, para trocar por API oficial sem mexer nos componentes.</p></dd></div><div><dt>Qualidade e evidências</dt><dd><ul class="stack"><li>ESLint 9</li><li>Puppeteer</li><li>sharp</li></ul><p class="uso">Lint e tipos, captura automática de telas nas três larguras e preparo das mídias; o orçamento de JavaScript é conferido por script.</p></dd></div></dl></section>
+    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Protótipo da primeira fase em set/2026 <span class="metodo metodo-estimado">estimado</span></p></section>
+    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="apuracao-carregamento-fabril.html"><span>← Anterior · P-22</span>Apuração Mensal do Carregamento Fabril</a><a class="proximo" href="orquestrador-institucional.html"><span>Próximo · P-24 →</span>Orquestrador Conversacional Institucional</a></nav>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="interno">
+    <p class="rodape-nome">Luiz Gustavo de Castro</p>
+    <p>Atualizado em <span class="mono">2026-10-01</span>. Cada métrica indica se é medida, estimada ou meta.</p>
+  </div>
+</footer>
+</body>
+</html>
+

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transcritor Local de Áudio — Luiz Gustavo de Castro</title>
+<meta name="description" content="Converte áudio em texto pesquisável na estação sem nuvem: WhatsApp, ditado, reunião.">
+<meta name="theme-color" content="#141821">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Transcritor Local de Áudio">
+<meta property="og:description" content="Converte áudio em texto pesquisável na estação sem nuvem: WhatsApp, ditado, reunião.">
+<meta property="og:url" content="https://luizgscastro.github.io/projetos/transcritor-local-audio.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="interno topo-interno">
+    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
+    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="case-hero" aria-labelledby="titulo-case">
+    <div class="faixa-grade" aria-hidden="true"></div>
+    <div class="esteira-brilho" aria-hidden="true"></div>
+    <div class="interno case-hero-interno">
+      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
+      <p class="case-codigo"><span class="codigo">P-14</span><span class="sobrelinha">IA e agentes</span></p>
+      <h1 id="titulo-case">Transcritor Local de Áudio</h1>
+      <p class="subtitulo">Converte áudio em texto pesquisável na estação sem nuvem: WhatsApp, ditado, reunião.</p>
+      <ul class="selos" aria-label="Resumo do projeto">
+        <li>Delp Engenharia</li><li>set/2026 – set/2026</li>
+      </ul>
+    </div>
+  </section>
+  <div class="case">
+    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Equipe recebia muitos áudios; transcrição manual era demorada; serviços cloud cobravam e exigiam envio de voz para fora da rede.</p></section>
+    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Aplicação local que transforma em texto pesquisável mensagens de voz, ditados, ligações e gravações de reunião, na própria estação, sem custo por minuto e sem a voz sair da máquina. O usuário abre uma página no navegador, servida por um servidor Flask que só atende a própria máquina, arrasta um ou vários áudios e acompanha cada arquivo com duração, faixa de tempo estimada e progresso. A transcrição usa o modelo Whisper pela biblioteca faster-whisper, quantizado em int8 com CTranslate2 para rodar na CPU; o PyAV decodifica os formatos comuns de áudio e vídeo sem ferramenta externa. Um campo opcional de vocabulário do assunto orienta o modelo em nomes e jargão, e a marcação de tempo por linha também é opcional. O texto aparece na tela para copiar ou baixar em .txt, e o áudio é descartado ao fim, sem sobra em disco. Texto de reunião segue para o agente de ata, que corrige e estrutura; o transcritor termina no texto. Uma linha de comando atende o uso em lote.</p><figure class="ilustracao ilustracao-tela"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Fila de transcrição</span></div><div class="janela-corpo"><div class="tela-rolagem" tabindex="0" role="region" aria-label="Tabela ilustrativa"><table class="tela"><thead><tr><th scope="col">Arquivo</th><th scope="col">Duração</th><th scope="col">Estimativa</th><th scope="col">Situação</th></tr></thead><tbody><tr><td>mensagem-de-voz-01.ogg</td><td>1 min</td><td>1 a 2 min</td><td>Pronto: copiar ou baixar</td></tr><tr><td>ditado-relatorio.m4a</td><td>5 min</td><td>5 a 7 min</td><td>Transcrevendo (40%)</td></tr><tr><td>gravacao-reuniao.mp3</td><td>30 min</td><td>30 a 40 min</td><td>Na fila</td></tr></tbody></table></div></div></div><figcaption>Cada arquivo mostra duração, faixa de tempo estimada e situação; o texto sai pronto para copiar ou baixar. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>Um atalho sobe o servidor Flask local e abre a página no navegador; o servidor aceita só conexões da própria máquina, e o modelo carrega uma única vez, na inicialização.</li><li>O usuário arrasta os áudios — mensagem de voz, MP3, M4A, WAV ou vídeo — e o PyAV decodifica cada formato sem depender de ferramenta externa.</li><li>Antes de começar, a página mostra a duração de cada arquivo e uma faixa de tempo estimada, calibrada com medições em áudio real e ajustada para errar para mais.</li><li>O faster-whisper roda o modelo Whisper small quantizado em int8 (CTranslate2) na CPU da estação, com progresso por arquivo na tela.</li><li>Um campo opcional recebe o vocabulário do assunto, que orienta o modelo em nomes e jargão; a marcação [mm:ss] por linha também é opcional.</li><li>O texto aparece na tela para copiar ou baixar em .txt. O áudio é descartado ao fim da transcrição, e a verificação confirmou que nenhum arquivo temporário sobra.</li><li>Texto de reunião segue para o agente de ata, que corrige o português e monta a ata; o transcritor termina no texto e não duplica esse trabalho.</li><li>Uma linha de comando atende o uso em lote, com o mesmo modelo e as mesmas opções de vocabulário.</li></ol></section>
+    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>10,7%</strong> Taxa de erro de palavras (áudio sintético limpo) <span class="metodo metodo-medido">medido</span><span class="detalhe">Medida em áudio sintético, com voz gerada por computador, e com vocabulário do assunto. Quase todo o erro é número por extenso transcrito como dígito, o que é desejável. O número vale para voz sintética, não para voz humana.</span></li><li><strong>17,5%</strong> Taxa de erro de palavras (áudio sintético com ruído) <span class="metodo metodo-medido">medido</span><span class="detalhe">O mesmo áudio sintético com ruído pesado adicionado. Mede a robustez do modelo e, como a medição em áudio limpo, não representa voz humana.</span></li><li><strong>1,02× o tempo do áudio</strong> Velocidade média <span class="metodo metodo-medido">medido</span><span class="detalhe">Tempo de processamento dividido pela duração do áudio, na CPU da estação, em média sobre 7 mensagens de voz reais. Por arquivo, variou de 0,29× a 1,28×; o custo cresce com as palavras faladas, não com os segundos.</span></li><li><strong>~20 h de áudio por mês</strong> Volume de áudio previsto <span class="metodo metodo-estimado">estimado</span><span class="detalhe">Demanda prevista da equipe, usada para dimensionar o modelo: perto de 1× o tempo real, um modelo maior multiplicaria o tempo de CPU, e a troca só se justifica com ganho de precisão comprovado.</span></li><li><strong>≥ 3 pessoas</strong> Adoção na equipe <span class="metodo metodo-meta">meta</span><span class="detalhe">Pessoas da equipe transcrevendo o próprio áudio sem pedir ajuda.</span></li></ul><p class="qualitativo">Transcrição local de mensagens de voz, ditados e gravações, com página no navegador, estimativa de tempo por arquivo, vocabulário do assunto e descarte do áudio ao fim. A voz não sai da estação e não há custo por minuto.</p></section>
+    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>IA de fala</dt><dd><ul class="stack"><li>Whisper small</li><li>faster-whisper 1.2.1</li><li>CTranslate2 4.8.2 (int8)</li><li>onnxruntime 1.30.0</li></ul><p class="uso">Transcrição em português na CPU, com o modelo quantizado para ficar perto do tempo real na estação.</p></dd></div><div><dt>Áudio</dt><dd><ul class="stack"><li>PyAV 18.1.0</li></ul><p class="uso">Decodifica mensagem de voz, MP3, M4A, WAV e vídeo sem ferramenta externa.</p></dd></div><div><dt>Interface</dt><dd><ul class="stack"><li>Python 3.14</li><li>Flask (servidor local)</li><li>HTML</li></ul><p class="uso">Página no navegador para arrastar áudios, acompanhar o progresso e copiar ou baixar o texto; o servidor só atende a própria máquina.</p></dd></div><div><dt>Medição</dt><dd><ul class="stack"><li>Taxa de erro de palavras (WER)</li><li>Áudio sintético de referência</li><li>Cronometragem em áudio real</li></ul><p class="uso">WER em áudio sintético limpo e com ruído, e velocidade medida em mensagens de voz reais.</p></dd></div></dl></section>
+    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>POC em 2 dias (2026-09-20 a 2026-09-21) <span class="metodo metodo-estimado">estimado</span></p></section>
+    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="cacador-melhorias.html"><span>← Anterior · P-13</span>Caçador de Melhorias Não Registradas</a><a class="proximo" href="visao-computacional-ocupacao.html"><span>Próximo · P-15 →</span>Visão Computacional para Ocupação Fabril</a></nav>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="interno">
+    <p class="rodape-nome">Luiz Gustavo de Castro</p>
+    <p>Atualizado em <span class="mono">2026-10-01</span>. Cada métrica indica se é medida, estimada ou meta.</p>
+  </div>
+</footer>
+</body>
+</html>
+
