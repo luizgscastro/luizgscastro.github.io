@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Institucional do Núcleo de Inovação — Luiz Gustavo de Castro</title>
+<meta name="description" content="Site institucional de 14 seções com painel executivo, construído sobre um contexto único em que cada número tem fonte e classificação de evidência.">
+<meta name="theme-color" content="#141821">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Site Institucional do Núcleo de Inovação">
+<meta property="og:description" content="Site institucional de 14 seções com painel executivo, construído sobre um contexto único em que cada número tem fonte e classificação de evidência.">
+<meta property="og:url" content="https://luizgscastro.github.io/projetos/site-institucional-inovacao.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="interno topo-interno">
+    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
+    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="case-hero" aria-labelledby="titulo-case">
+    <div class="faixa-grade" aria-hidden="true"></div>
+    <div class="esteira-brilho" aria-hidden="true"></div>
+    <div class="interno case-hero-interno">
+      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
+      <p class="case-codigo"><span class="codigo">P-26</span><span class="sobrelinha">Aplicações</span></p>
+      <h1 id="titulo-case">Site Institucional do Núcleo de Inovação</h1>
+      <p class="subtitulo">Site institucional de 14 seções com painel executivo, construído sobre um contexto único em que cada número tem fonte e classificação de evidência.</p>
+      <ul class="selos" aria-label="Resumo do projeto">
+        <li>Delp Engenharia</li><li>desde out/2026</li>
+      </ul>
+    </div>
+  </section>
+  <div class="case">
+    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>O núcleo de inovação da Delp Engenharia precisava contar a própria história — origem, modelo de operação, carteira e resultados — com os mesmos números no site, nas apresentações e nos painéis. A informação estava espalhada em base de conhecimento, apresentações, tabela de projetos, imagens de painel e planilhas, com divergências de contagem e de valores entre as fontes.</p></section>
+    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Um site institucional de 14 seções, painel executivo incluído, construído sobre um contexto único de conhecimento. Antes do código, as fontes internas foram lidas por inteiro e consolidadas num documento-mestre em Markdown, em que cada afirmação cita a fonte e recebe uma classificação de evidência: fato, parcial, relato, inferência, hipótese ou não localizado. Divergências entre fontes aparecem lado a lado e são reconciliadas por conta, nunca escolhidas em silêncio. Um script em Node.js transforma a tabela oficial de projetos nos dados do site, junta o enriquecimento curado e recusa carga inconsistente. O site em Next.js, com App Router e TypeScript estrito, valida os dados com Zod na fronteira e pré-renderiza tudo no build, sem banco em execução. As seções vão da história e do modelo de operação à carteira com tabela filtrável, fichas por projeto, resultados, catálogo de indicadores com metodologia, roteiro, equipe e contato. Os gráficos são componentes próprios em SVG e CSS, com as cores das unidades de negócio, selo de evidência em cada número e tabela equivalente para leitor de tela.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Das fontes internas ao site institucional</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Fontes internas</strong><span>Documentos, apresentações, tabela de projetos e painéis de referência</span></li><li><strong>Contexto único</strong><span>Cada afirmação com fonte e classificação de evidência</span></li><li><strong>Reconciliação</strong><span>Divergências entre fontes mostradas lado a lado e explicadas</span></li><li><strong>Geração de dados</strong><span>Script junta tabela e enriquecimento e recusa carga inconsistente</span></li><li><strong>Validação</strong><span>Zod na fronteira e testes de soma contra o painel de referência</span></li><li><strong>Build estático</strong><span>Seções e fichas pré-renderizadas, sem banco em execução</span></li><li><strong>Site e painel</strong><span>Filtros, selo de evidência em cada número e tabela acessível</span></li></ol></div></div><figcaption>Cada número exibido nasce de uma fonte citada, com classificação de evidência, e passa por validação antes do build. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>As fontes internas — base de conhecimento, apresentação de estratégia, tabela de projetos, imagens do painel de referência, regulamento do programa de ideias e memória de cálculo — são lidas por inteiro e consolidadas num contexto único em Markdown, feito para servir também a apresentações e a futuras IAs.</li><li>Cada afirmação recebe o código da fonte e uma de seis classificações de evidência. Quando duas fontes divergem, as duas aparecem com a causa provável, e os totais são reconciliados por conta.</li><li>Um script em Node.js lê a tabela oficial de projetos, junta área, tema e vínculos do enriquecimento curado, gera os endereços das fichas e recusa a carga com cabeçalho inesperado, coluna faltando, situação desconhecida, endereço duplicado ou vínculo inválido.</li><li>O Zod valida os dados na fronteira, antes de qualquer página usá-los. Os agregados por squad, situação e grupo saem de funções puras em TypeScript, cobertas por testes no Vitest contra os totais do painel de referência.</li><li>O Next.js pré-renderiza no build as 14 seções e as fichas de cada projeto e de cada frente estratégica; o site não depende de banco de dados em execução.</li><li>No painel executivo, filtros por squad e situação recalculam indicadores, matriz, esteira e rankings no navegador. Na tabela de projetos, filtros e busca ficam na URL, prontos para compartilhar.</li><li>A acessibilidade vem desde o primeiro componente: link para pular ao conteúdo, foco visível, ordenação anunciada, gráfico orbital com tabela equivalente e animações desligadas quando o sistema pede menos movimento.</li><li>Conteúdo sensível fica fora por regra: sem alocação individual, remuneração ou valores de contrato, e pessoas só com nome e papel institucional documentado. O formulário de contato é demonstrativo e não envia nem guarda dados.</li></ol></section>
+    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>14</strong> Seções do site <span class="metodo metodo-medido">medido</span><span class="detalhe">Da história e do modelo de operação à carteira, fichas, resultados, indicadores com metodologia, roteiro, parceiros, equipe e contato; o painel executivo é uma das seções.</span></li><li><strong>11 de unidade e 4 de ponta a ponta</strong> Testes automatizados <span class="metodo metodo-medido">medido</span><span class="detalhe">Os de unidade conferem totais, contagens, regras de cálculo e formatação contra o painel de referência; os de ponta a ponta abrem a página inicial, o filtro pela URL, o painel e uma ficha.</span></li><li><strong>6</strong> Fontes consolidadas no contexto único <span class="metodo metodo-medido">medido</span><span class="detalhe">Base de conhecimento, apresentação de estratégia, tabela de projetos, painel de referência, regulamento do programa de ideias e memória de cálculo, cada uma com origem, data e limites registrados.</span></li></ul><p class="qualitativo">Entregou uma versão navegável do site e do painel executivo em que cada número exibido traz fonte, data da base e classificação de evidência. O mesmo contexto único passa a servir a site, apresentações e painéis, e as divergências entre fontes ficaram documentadas e reconciliadas em vez de escondidas.</p></section>
+    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Aplicação web</dt><dd><ul class="stack"><li>Next.js 16 (App Router)</li><li>React 19</li><li>TypeScript (strict)</li><li>Turbopack</li></ul><p class="uso">Site com rotas dinâmicas para as fichas, pré-renderizado no build; componentes de servidor por padrão e de cliente só onde há filtro ou formulário.</p></dd></div><div><dt>Interface</dt><dd><ul class="stack"><li>Tailwind CSS 4</li><li>next/font (Barlow)</li><li>Lucide</li><li>SVG e CSS (gráficos próprios)</li></ul><p class="uso">Tokens com a paleta e a tipografia da empresa, gráficos próprios sem biblioteca externa e animação que respeita a preferência por menos movimento.</p></dd></div><div><dt>Dados e contrato</dt><dd><ul class="stack"><li>Markdown</li><li>Node.js (script de dados)</li><li>JSON</li><li>Zod 4</li></ul><p class="uso">Contexto único em Markdown com fonte e evidência; script que gera os dados do site a partir da tabela oficial; Zod valida tudo na fronteira.</p></dd></div><div><dt>Qualidade</dt><dd><ul class="stack"><li>Vitest</li><li>Playwright</li><li>ESLint 9</li></ul><p class="uso">Testes de soma e de regra de cálculo contra o painel de referência, jornadas de ponta a ponta no navegador e lint no padrão do framework.</p></dd></div><div><dt>Processo</dt><dd><ul class="stack"><li>Claude Code</li><li>Ciclo SDD</li><li>ADR</li></ul><p class="uso">Leitura das fontes e análise antes do código, com assistente de IA, e decisão registrada para comprimir o ciclo de especificação nesta versão.</p></dd></div></dl></section>
+    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Da leitura das fontes à versão navegável em 1 dia, out/2026, com ciclo de especificação comprimido por decisão registrada em ADR <span class="metodo metodo-estimado">estimado</span></p></section>
+    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="secretaria-ia-whatsapp.html"><span>← Anterior · P-25</span>Secretária de IA no WhatsApp</a><a class="proximo" href="site-academia.html"><span>Próximo · P-27 →</span>Site para Academia</a></nav>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="interno">
+    <p class="rodape-nome">Luiz Gustavo de Castro</p>
+    <p>Atualizado em <span class="mono">2026-10-13</span>. Cada métrica indica se é medida, estimada ou meta.</p>
+  </div>
+</footer>
+</body>
+</html>
+
