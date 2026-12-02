@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Demonstração · Secretária de IA no WhatsApp — Luiz Gustavo de Castro</title>
+<meta name="description" content="Marque, remarque e cancele um horário fictício numa conversa guiada e veja a agenda sincronizada mudar. Com dado velho, a secretária não afirma horário.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script src="../../assets/tema.js"></script>
+<link rel="stylesheet" href="../../assets/demo.css">
+</head>
+<body>
+<a class="pular" href="#demo">Pular para a demonstração</a>
+
+<header class="faixa-demo secao-escura">
+<div class="faixa-interna">
+<p class="faixa-texto"><strong>Demonstração com dados fictícios.</strong> Simula o funcionamento; não é o sistema real. Nada do que você digita sai do navegador.</p>
+<nav class="faixa-nav" aria-label="Demonstração"><a href="../../projetos/secretaria-ia-whatsapp.html">Voltar ao case</a>
+<button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></nav>
+</div>
+</header>
+<main id="demo" class="demo" tabindex="-1">
+<h1>Secretária virtual com a agenda ao lado</h1>
+<p class="demo-desc">Marque, remarque e cancele um horário fictício numa conversa guiada e veja a agenda sincronizada mudar. Com dado velho, a secretária não afirma horário.</p>
+<details class="demo-roteiro"><summary>Roteiro sugerido</summary><ol class="roteiro"><li>Peça um horário: serviço, profissional e um dos horários livres da agenda.</li><li>Confirme pelo link: a agenda sincronizada marca o horário como seu.</li><li>Remarque para outro profissional e veja o horário antigo voltar a ficar livre.</li><li>Cancele o horário pelo link de cancelamento.</li><li>Simule agenda desatualizada: a secretária não afirma horário e passa a conversa para a recepção.</li></ol></details>
+<noscript><div class="demo-sem-js"><p>Esta demonstração precisa de JavaScript. Abaixo, a ilustração estática do case.</p><figure class="ilustracao ilustracao-chat"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Dúvida por áudio e encaminhamento para agendar</span></div><div class="janela-corpo"><ol class="chat"><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>(nota de voz) Oi, tem horário para corte amanhã à tarde?</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Oi! Ouvi seu áudio. Amanhã à tarde há horários livres às 14h e às 16h, pela agenda atualizada há poucos minutos.</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Pode ser às 16h.</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Combinado. Para confirmar, toque no link e finalize no aplicativo de agendamento do salão.</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Quero falar com uma pessoa sobre um pacote.</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Claro. Vou chamar a recepção e paro de responder por aqui até ela assumir a conversa.</p></li></ol></div></div><figcaption>Conversa fictícia entre um cliente e a secretária virtual de um salão. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></div></noscript>
+<!-- conteudo:inicio -->
+<div class="demo-grade">
+  <section aria-labelledby="t-conversa">
+    <h2 id="t-conversa" class="sr">Conversa com a secretária virtual</h2>
+    <div class="telefone">
+      <div class="telefone-topo"><span class="telefone-avatar" aria-hidden="true">SA</span><span>Salão A · secretária virtual</span></div>
+      <div id="conversa"></div>
+    </div>
+  </section>
+  <div class="coluna-lateral">
+    <section class="cartao" aria-labelledby="t-agenda" id="secao-agenda" tabindex="-1">
+      <h2 id="t-agenda">Agenda de sábado</h2>
+      <p class="nota-cartao" id="sincronia" aria-live="polite"></p>
+      <div id="agenda"></div>
+      <div class="acoes"><button type="button" class="botao-demo-sec" id="desatualizar" aria-pressed="false">Simular agenda desatualizada</button></div>
+    </section>
+    <section class="cartao" aria-labelledby="t-bastidores">
+      <h2 id="t-bastidores">Bastidores</h2>
+      <p class="bastidores-vazio">O que a secretária consulta e envia aparece aqui. Ela só lê a agenda: quem confirma é o aplicativo de agendamento do salão.</p>
+      <ul id="bastidores" class="bastidores-lista"></ul>
+    </section>
+  </div>
+</div>
+<!-- conteudo:fim -->
+</main>
+<footer class="rodape-demo"><p>Luiz Gustavo de Castro · Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p></footer>
+<script src="dados.js"></script>
+<script src="../../assets/demo-base.js"></script>
+<script src="../../assets/demo-chat.js"></script>
+<script src="../../assets/demo-painel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+

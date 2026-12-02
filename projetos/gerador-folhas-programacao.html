@@ -3,56 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Gerador de Folhas da Programação Semanal — Luiz Gustavo de Castro</title>
 <meta name="description" content="Converte programação semanal em folhas A4 prontas para impressão no chão de fábrica.">
-<meta name="theme-color" content="#141821">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Gerador de Folhas da Programação Semanal">
 <meta property="og:description" content="Converte programação semanal em folhas A4 prontas para impressão no chão de fábrica.">
 <meta property="og:url" content="https://luizgscastro.github.io/projetos/gerador-folhas-programacao.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="topo">
-  <div class="interno topo-interno">
-    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
-    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
-  </div>
+<div class="container topo-interno">
+<a class="marca" href="../index.html">Luiz Gustavo de Castro</a>
+<nav class="topo-nav" aria-label="Principal"><a href="../trabalhos.html">Trabalhos</a><a href="../index.html#o-que-faco">O que eu faço</a><a href="../index.html#trajetoria">Trajetória</a><a href="../index.html#contato">Contato</a></nav>
+<div class="topo-tema"><button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></div>
+</div>
 </header>
-<main id="conteudo">
-  <section class="case-hero" aria-labelledby="titulo-case">
-    <div class="faixa-grade" aria-hidden="true"></div>
-    <div class="esteira-brilho" aria-hidden="true"></div>
-    <div class="interno case-hero-interno">
-      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
-      <p class="case-codigo"><span class="codigo">P-09</span><span class="sobrelinha">Automação e low-code</span></p>
-      <h1 id="titulo-case">Gerador de Folhas da Programação Semanal</h1>
-      <p class="subtitulo">Converte programação semanal em folhas A4 prontas para impressão no chão de fábrica.</p>
-      <ul class="selos" aria-label="Resumo do projeto">
-        <li>Delp Engenharia</li><li>jul/2026 – jul/2026</li>
-      </ul>
-    </div>
-  </section>
-  <div class="case">
-    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Programação semanal era entregue ao chão de fábrica em processo manual: recorta-se e cola-se desenho, cria-se tabela de atividades em PowerPoint, imprime-se folha a folha, com risco de erro e atraso.</p></section>
-    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Um painel no navegador que monta, por projeto, o PDF A4 da programação semanal, pronto para imprimir e levar ao chão de fábrica. O motor, em Python, descobre os projetos ativos, lê a planilha de programação de cada um e, para cada folha técnica programada, abre o arquivo no Excel em modo somente leitura, por automação COM, e exporta o desenho como imagem. Em seguida cruza cada posição da folha com a planilha de eficiência para trazer plano e status, e compõe uma página por folha: cabeçalho de identificação, desenho, tabela de atividades com prioridade, horas previstas e avanço, e os documentos necessários. Folha que não pode ser gerada vira página de pendência com o motivo, e o lote segue. O programa não usa IA em execução, não grava nada nas planilhas de origem e escreve o PDF de forma atômica, sem arquivo pela metade. No fim, um botão abre o PDF para impressão ou um rascunho de e-mail com o arquivo anexado.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Da programação semanal ao PDF A4</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Selecionar projetos</strong><span>O planejador marca no painel os projetos da semana.</span></li><li><strong>Ler a programação</strong><span>A planilha de cada projeto é lida só para consulta.</span></li><li><strong>Capturar o desenho</strong><span>O Excel abre a folha técnica em modo leitura e exporta o desenho.</span></li><li><strong>Cruzar com a eficiência</strong><span>Plano e status de cada posição entram ao lado do desenho.</span></li><li><strong>Montar o PDF A4</strong><span>Uma página por folha, com cabeçalho e tabela de atividades.</span></li><li><strong>Imprimir ou enviar</strong><span>Abre o PDF ou um rascunho de e-mail com o anexo.</span></li></ol></div></div><figcaption>Caminho de um lote: do projeto marcado no painel à folha pronta para impressão. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
-    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>O planejador abre o painel no navegador e vê a lista de projetos encontrada automaticamente: entra toda pasta de projeto com planilha de programação semanal válida.</li><li>Ao clicar em Gerar, o motor lê a aba de programação com pyxlsb ou openpyxl, escolhidos pelo conteúdo real do arquivo, e acha o cabeçalho pelos rótulos, nunca por linha fixa.</li><li>Para cada folha técnica programada, copia o arquivo para uma pasta temporária, abre no Excel oculto e somente leitura e exporta a área do desenho em PDF, que o PyMuPDF rasteriza e o Pillow recorta.</li><li>Cada posição da folha é cruzada com a planilha de eficiência pela chave projeto, posição e desenho, e plano e status aparecem ao lado da imagem.</li><li>O ReportLab compõe a página A4 com cabeçalho, desenho, tabela de atividades e documentos necessários; tabela grande continua numa página própria.</li><li>Folha sem arquivo, sem aba ou sem imagem vira página de pendência com o motivo, e o resto do lote segue. O PDF é gravado por troca atômica.</li><li>O painel abre o PDF para impressão ou um rascunho de e-mail com o anexo, que o planejador revisa antes de enviar.</li></ol></section>
-    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>~35</strong> Projetos ativos atendidos <span class="metodo metodo-medido">medido</span><span class="detalhe">Pastas de projeto ativas na estrutura da programação semanal, contadas na especificação; o painel lista todas para seleção.</span></li><li><strong>15–25 s</strong> Tempo de geração por folha <span class="metodo metodo-medido">medido</span><span class="detalhe">Tempo observado para abrir a folha técnica, capturar o desenho e montar a página; antes, cada folha era recortada e colada à mão.</span></li><li><strong>100% em 2 projetos reais</strong> Folhas geradas na validação <span class="metodo metodo-medido">medido</span><span class="detalhe">Na validação com dois projetos reais, todas as folhas programadas viraram página no PDF.</span></li><li><strong>de 49 para 69, todos passando</strong> Testes automatizados <span class="metodo metodo-medido">medido</span><span class="detalhe">Testes do núcleo com a captura simulada, ampliados na revisão de código; rodam sem o Excel.</span></li></ul><p class="qualitativo">Substituiu o recorta-e-cola manual, feito folha a folha, por uma execução no painel: o planejador escolhe os projetos e recebe um PDF A4 por projeto, com desenho, atividades, plano e status de cada posição.</p></section>
-    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
-    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Painel</dt><dd><ul class="stack"><li>Flask</li><li>HTML</li></ul><p class="uso">Interface no navegador para escolher projetos, acompanhar o progresso da geração e abrir o PDF ou o rascunho de e-mail.</p></dd></div><div><dt>Leitura de planilhas</dt><dd><ul class="stack"><li>pyxlsb</li><li>openpyxl</li></ul><p class="uso">Leem a programação e a planilha de eficiência nos formatos binário e aberto do Excel, com índice em cache para a planilha maior.</p></dd></div><div><dt>Captura e PDF</dt><dd><ul class="stack"><li>Excel (automação COM)</li><li>pywin32</li><li>PyMuPDF</li><li>Pillow</li><li>ReportLab</li></ul><p class="uso">Exportam o desenho de cada folha técnica, recortam a imagem e compõem a página A4 com cabeçalho e tabelas.</p></dd></div><div><dt>Entrega</dt><dd><ul class="stack"><li>Outlook (automação COM)</li></ul><p class="uso">Abre um rascunho de e-mail com o PDF anexado; o envio fica sempre com o planejador.</p></dd></div><div><dt>Qualidade e testes</dt><dd><ul class="stack"><li>pytest</li></ul><p class="uso">Testes do núcleo com a captura simulada, que rodam sem o Excel e travam regressões nas regras de leitura e de montagem.</p></dd></div></dl></section>
-    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>5 dias de desenvolvimento (5 commits) <span class="metodo metodo-medido">medido</span></p></section>
-    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="apresentacao-executiva-inovacao.html"><span>← Anterior · P-08</span>Apresentação Executiva da Carteira de Inovação</a><a class="proximo" href="painel-reuniao-projetos-pcp.html"><span>Próximo · P-10 →</span>Painel da Reunião de Projetos do PCP</a></nav>
-  </div>
+<main id="conteudo" tabindex="-1">
+<section class="case-topo" aria-labelledby="titulo-case">
+<div class="container">
+<p class="voltar"><a href="../trabalhos.html">← Todos os trabalhos</a></p>
+<p class="sobrelinha"><span class="case-codigo">P-09</span> · Automação e low-code</p>
+<h1 id="titulo-case">Gerador de Folhas da Programação Semanal</h1>
+<p class="subtitulo">Converte programação semanal em folhas A4 prontas para impressão no chão de fábrica.</p>
+<ul class="selos" aria-label="Resumo do projeto"><li>Delp Engenharia</li><li>jul/2026 – jul/2026</li></ul>
+</div>
+</section>
+<div class="container case">
+
+<section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Programação semanal era entregue ao chão de fábrica em processo manual: recorta-se e cola-se desenho, cria-se tabela de atividades em PowerPoint, imprime-se folha a folha, com risco de erro e atraso.</p></section>
+<section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Um painel no navegador que monta, por projeto, o PDF A4 da programação semanal, pronto para imprimir e levar ao chão de fábrica. O motor, em Python, descobre os projetos ativos, lê a planilha de programação de cada um e, para cada folha técnica programada, abre o arquivo no Excel em modo somente leitura, por automação COM, e exporta o desenho como imagem. Em seguida cruza cada posição da folha com a planilha de eficiência para trazer plano e status, e compõe uma página por folha: cabeçalho de identificação, desenho, tabela de atividades com prioridade, horas previstas e avanço, e os documentos necessários. Folha que não pode ser gerada vira página de pendência com o motivo, e o lote segue. O programa não usa IA em execução, não grava nada nas planilhas de origem e escreve o PDF de forma atômica, sem arquivo pela metade. No fim, um botão abre o PDF para impressão ou um rascunho de e-mail com o arquivo anexado.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Da programação semanal ao PDF A4</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Selecionar projetos</strong><span>O planejador marca no painel os projetos da semana.</span></li><li><strong>Ler a programação</strong><span>A planilha de cada projeto é lida só para consulta.</span></li><li><strong>Capturar o desenho</strong><span>O Excel abre a folha técnica em modo leitura e exporta o desenho.</span></li><li><strong>Cruzar com a eficiência</strong><span>Plano e status de cada posição entram ao lado do desenho.</span></li><li><strong>Montar o PDF A4</strong><span>Uma página por folha, com cabeçalho e tabela de atividades.</span></li><li><strong>Imprimir ou enviar</strong><span>Abre o PDF ou um rascunho de e-mail com o anexo.</span></li></ol></div></div><figcaption>Caminho de um lote: do projeto marcado no painel à folha pronta para impressão. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+<section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>O planejador abre o painel no navegador e vê a lista de projetos encontrada automaticamente: entra toda pasta de projeto com planilha de programação semanal válida.</li><li>Ao clicar em Gerar, o motor lê a aba de programação com pyxlsb ou openpyxl, escolhidos pelo conteúdo real do arquivo, e acha o cabeçalho pelos rótulos, nunca por linha fixa.</li><li>Para cada folha técnica programada, copia o arquivo para uma pasta temporária, abre no Excel oculto e somente leitura e exporta a área do desenho em PDF, que o PyMuPDF rasteriza e o Pillow recorta.</li><li>Cada posição da folha é cruzada com a planilha de eficiência pela chave projeto, posição e desenho, e plano e status aparecem ao lado da imagem.</li><li>O ReportLab compõe a página A4 com cabeçalho, desenho, tabela de atividades e documentos necessários; tabela grande continua numa página própria.</li><li>Folha sem arquivo, sem aba ou sem imagem vira página de pendência com o motivo, e o resto do lote segue. O PDF é gravado por troca atômica.</li><li>O painel abre o PDF para impressão ou um rascunho de e-mail com o anexo, que o planejador revisa antes de enviar.</li></ol></section>
+<section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>~35</strong> Projetos ativos atendidos <span class="metodo metodo-medido">medido</span><span class="detalhe">Pastas de projeto ativas na estrutura da programação semanal, contadas na especificação; o painel lista todas para seleção.</span></li><li><strong>15–25 s</strong> Tempo de geração por folha <span class="metodo metodo-medido">medido</span><span class="detalhe">Tempo observado para abrir a folha técnica, capturar o desenho e montar a página; antes, cada folha era recortada e colada à mão.</span></li><li><strong>100% em 2 projetos reais</strong> Folhas geradas na validação <span class="metodo metodo-medido">medido</span><span class="detalhe">Na validação com dois projetos reais, todas as folhas programadas viraram página no PDF.</span></li><li><strong>de 49 para 69, todos passando</strong> Testes automatizados <span class="metodo metodo-medido">medido</span><span class="detalhe">Testes do núcleo com a captura simulada, ampliados na revisão de código; rodam sem o Excel.</span></li></ul><p class="qualitativo">Substituiu o recorta-e-cola manual, feito folha a folha, por uma execução no painel: o planejador escolhe os projetos e recebe um PDF A4 por projeto, com desenho, atividades, plano e status de cada posição.</p></section>
+<section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+<section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Painel</dt><dd><ul class="stack"><li>Flask</li><li>HTML</li></ul><p class="uso">Interface no navegador para escolher projetos, acompanhar o progresso da geração e abrir o PDF ou o rascunho de e-mail.</p></dd></div><div><dt>Leitura de planilhas</dt><dd><ul class="stack"><li>pyxlsb</li><li>openpyxl</li></ul><p class="uso">Leem a programação e a planilha de eficiência nos formatos binário e aberto do Excel, com índice em cache para a planilha maior.</p></dd></div><div><dt>Captura e PDF</dt><dd><ul class="stack"><li>Excel (automação COM)</li><li>pywin32</li><li>PyMuPDF</li><li>Pillow</li><li>ReportLab</li></ul><p class="uso">Exportam o desenho de cada folha técnica, recortam a imagem e compõem a página A4 com cabeçalho e tabelas.</p></dd></div><div><dt>Entrega</dt><dd><ul class="stack"><li>Outlook (automação COM)</li></ul><p class="uso">Abre um rascunho de e-mail com o PDF anexado; o envio fica sempre com o planejador.</p></dd></div><div><dt>Qualidade e testes</dt><dd><ul class="stack"><li>pytest</li></ul><p class="uso">Testes do núcleo com a captura simulada, que rodam sem o Excel e travam regressões nas regras de leitura e de montagem.</p></dd></div></dl></section>
+<section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>5 dias de desenvolvimento (5 commits) <span class="metodo metodo-medido">medido</span></p></section>
+<nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="apresentacao-executiva-inovacao.html"><span>← Anterior · P-08</span>Apresentação Executiva da Carteira de Inovação</a><a class="proximo" href="painel-reuniao-projetos-pcp.html"><span>Próximo · P-10 →</span>Painel da Reunião de Projetos do PCP</a></nav>
+</div>
 </main>
 <footer class="rodape">
-  <div class="interno">
-    <p class="rodape-nome">Luiz Gustavo de Castro</p>
-    <p>Atualizado em <span class="mono">2026-10-13</span>. Cada métrica indica se é medida, estimada ou meta.</p>
-  </div>
+<div class="container">
+<p class="rodape-nome">Luiz Gustavo de Castro</p>
+<p>Atualizado em 2026-10-13. Cada métrica indica se é medida, estimada ou meta.</p>
+<p>Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p>
+</div>
 </footer>
 </body>
 </html>

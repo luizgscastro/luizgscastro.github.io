@@ -3,56 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Painel de SLA das Pendências do Almoxarifado — Luiz Gustavo de Castro</title>
 <meta name="description" content="Painel de BI que mostra, por obra e por etapa, os lotes recebidos que aguardam análise, inspeção ou certificação, com semáforo de prazo.">
-<meta name="theme-color" content="#141821">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Painel de SLA das Pendências do Almoxarifado">
 <meta property="og:description" content="Painel de BI que mostra, por obra e por etapa, os lotes recebidos que aguardam análise, inspeção ou certificação, com semáforo de prazo.">
 <meta property="og:url" content="https://luizgscastro.github.io/projetos/painel-sla-pendencias-almoxarifado.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="topo">
-  <div class="interno topo-interno">
-    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
-    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
-  </div>
+<div class="container topo-interno">
+<a class="marca" href="../index.html">Luiz Gustavo de Castro</a>
+<nav class="topo-nav" aria-label="Principal"><a href="../trabalhos.html">Trabalhos</a><a href="../index.html#o-que-faco">O que eu faço</a><a href="../index.html#trajetoria">Trajetória</a><a href="../index.html#contato">Contato</a></nav>
+<div class="topo-tema"><button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></div>
+</div>
 </header>
-<main id="conteudo">
-  <section class="case-hero" aria-labelledby="titulo-case">
-    <div class="faixa-grade" aria-hidden="true"></div>
-    <div class="esteira-brilho" aria-hidden="true"></div>
-    <div class="interno case-hero-interno">
-      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
-      <p class="case-codigo"><span class="codigo">P-17</span><span class="sobrelinha">Dados e BI</span></p>
-      <h1 id="titulo-case">Painel de SLA das Pendências do Almoxarifado</h1>
-      <p class="subtitulo">Painel de BI que mostra, por obra e por etapa, os lotes recebidos que aguardam análise, inspeção ou certificação, com semáforo de prazo.</p>
-      <ul class="selos" aria-label="Resumo do projeto">
-        <li>Delp Engenharia</li><li>abr/2026 – jul/2026</li>
-      </ul>
-    </div>
-  </section>
-  <div class="case">
-    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>No almoxarifado da Delp Engenharia, parte do material que entra não segue direto para a fábrica: o lote fica pendente até passar pela análise técnica da engenharia, pela inspeção de recebimento da qualidade ou pela carta e o carimbo da certificadora. Essas pendências saíam do ERP como uma lista, sem classificação de prazo e sem visão consolidada por obra, centro de custo, fornecedor ou etapa. Ficava difícil saber onde a fila travava, há quanto tempo cada lote esperava e qual área precisava agir antes que o atraso chegasse ao cronograma de fabricação.</p></section>
-    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Um painel de BI que transforma a extração de pendências do ERP numa leitura de SLA. A base sai de um relatório do ERP, passa por uma camada curada e alimenta o modelo do painel. Cada lote recebe um status de prazo (crítico, em atenção ou dentro do prazo) e é cruzado com obra, etapa da pendência, centro de custo, fornecedor e mês de entrada. As telas foram desenhadas em HTML sobre o design system de BI da empresa, em quatro páginas navegáveis: uma capa com os totais, a divisão por status, o percentual dentro do prazo ao lado da meta e o risco operacional; uma visão detalhada para cada obra monitorada; e uma análise consolidada que compara as obras, aponta a área responsável por cada gargalo, projeta a tendência de lotes críticos e propõe um plano de ação priorizado. O painel também sugere quatro indicadores para a etapa seguinte: tempo médio em fila, taxa de escalada para crítico, carga de inspeção por inspetor e taxa de reinspeção.</p><figure class="ilustracao ilustracao-painel"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Pendências de recebimento: prazo por etapa</span></div><div class="janela-corpo"><dl class="painel-indicadores"><div><dt>Lotes pendentes</dt><dd>48</dd></div><div><dt>Críticos</dt><dd>9</dd></div><div><dt>Em atenção</dt><dd>14</dd></div><div><dt>Dentro do prazo</dt><dd>25</dd></div></dl><ul class="painel-barras"><li><span class="barra-rotulo">Análise técnica</span><span class="barra-trilha" aria-hidden="true"><span class="barra" style="width:44%"></span></span><span class="barra-valor">44</span></li><li><span class="barra-rotulo">Inspeção</span><span class="barra-trilha" aria-hidden="true"><span class="barra" style="width:55%"></span></span><span class="barra-valor">55</span></li><li><span class="barra-rotulo">Certificação</span><span class="barra-trilha" aria-hidden="true"><span class="barra" style="width:50%"></span></span><span class="barra-valor">50</span></li><li><span class="barra-rotulo">Terceiros</span><span class="barra-trilha" aria-hidden="true"><span class="barra" style="width:75%"></span></span><span class="barra-valor">75</span></li></ul></div></div><figcaption>Visão de um dia fictício. Os indicadores contam lotes por status; as barras mostram a parcela dentro do prazo em cada etapa. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
-    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>A base de pendências sai de um relatório do ERP e passa por uma camada curada antes de entrar no modelo. O projeto separa dado bruto, dado curado, design e documentação, e registra um catálogo de dados com a volumetria das tabelas.</li><li>Cada lote pendente recebe um status de prazo, crítico, em atenção ou dentro do prazo, e é classificado pela etapa em que está parado: análise técnica da engenharia, inspeção de recebimento, carta e carimbo da certificadora ou retorno de terceiros.</li><li>A capa reúne o total de pendências, a divisão por status, o percentual dentro do prazo comparado à meta e o risco operacional, com atalho para cada obra e para a análise geral.</li><li>A visão de cada obra detalha os lotes por etapa, o percentual dentro do prazo, o cruzamento de centro de custo com status, o ranking de fornecedores por volume e as entradas mês a mês, com destaque para picos de chegada.</li><li>Quando uma obra concentra a maior parte das entradas num único mês, o painel sinaliza o risco de a fila de inspeção estourar nas semanas seguintes.</li><li>A análise consolidada compara as obras lado a lado, lista cada gargalo com a área responsável (engenharia, inspeção, qualidade ou suprimentos) e projeta a tendência de lotes críticos contra os que estão dentro do prazo.</li><li>Fecha com um plano de ação priorizado, que liga cada gargalo à área que precisa agir, e com a distância entre o percentual apurado e a meta de SLA.</li></ol></section>
-    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>≥ 85%</strong> Meta de lotes resolvidos dentro do prazo <span class="metodo metodo-meta">meta</span><span class="detalhe">Alvo de SLA exibido na capa e no plano de ação, ao lado do percentual apurado.</span></li><li><strong>4</strong> Etapas de pendência rastreadas <span class="metodo metodo-medido">medido</span><span class="detalhe">Análise técnica da engenharia, inspeção de recebimento, carta e carimbo da certificadora e retorno de terceiros.</span></li></ul><p class="qualitativo">Transformou a lista de pendências do ERP numa leitura única de prazo: onde cada lote está parado, há quanto tempo, de qual obra e fornecedor, e qual área precisa agir. A primeira leitura já apontou a etapa que mais represava lotes e uma obra que concentrou a maior parte das entradas num único mês, e virou base de um plano de ação priorizado.</p></section>
-    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
-    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Dados</dt><dd><ul class="stack"><li>Excel</li><li>Power Query</li></ul><p class="uso">Relatório de pendências extraído do ERP, tratado numa base curada e carregado no modelo, com catálogo de dados e volumetria documentados.</p></dd></div><div><dt>Modelo e indicadores</dt><dd><ul class="stack"><li>Power BI</li><li>DAX</li></ul><p class="uso">Status de prazo por lote e agregações por obra, etapa, centro de custo, fornecedor e mês de entrada.</p></dd></div><div><dt>Telas</dt><dd><ul class="stack"><li>HTML5</li><li>CSS3</li><li>SVG</li><li>JavaScript</li></ul><p class="uso">Quatro páginas navegáveis no design system de BI da empresa, com gráficos em SVG embutido e navegação entre telas sem biblioteca externa.</p></dd></div></dl></section>
-    
-    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="cacador-melhorias.html"><span>← Anterior · P-16</span>Caçador de Melhorias Não Registradas</a><a class="proximo" href="transcritor-local-audio.html"><span>Próximo · P-18 →</span>Transcritor Local de Áudio</a></nav>
-  </div>
+<main id="conteudo" tabindex="-1">
+<section class="case-topo" aria-labelledby="titulo-case">
+<div class="container">
+<p class="voltar"><a href="../trabalhos.html">← Todos os trabalhos</a></p>
+<p class="sobrelinha"><span class="case-codigo">P-18</span> · Dados e BI</p>
+<h1 id="titulo-case">Painel de SLA das Pendências do Almoxarifado</h1>
+<p class="subtitulo">Painel de BI que mostra, por obra e por etapa, os lotes recebidos que aguardam análise, inspeção ou certificação, com semáforo de prazo.</p>
+<ul class="selos" aria-label="Resumo do projeto"><li>Delp Engenharia</li><li>abr/2026 – jul/2026</li></ul>
+</div>
+</section>
+<div class="container case">
+
+<section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>No almoxarifado da Delp Engenharia, parte do material que entra não segue direto para a fábrica: o lote fica pendente até passar pela análise técnica da engenharia, pela inspeção de recebimento da qualidade ou pela carta e o carimbo da certificadora. Essas pendências saíam do ERP como uma lista, sem classificação de prazo e sem visão consolidada por obra, centro de custo, fornecedor ou etapa. Ficava difícil saber onde a fila travava, há quanto tempo cada lote esperava e qual área precisava agir antes que o atraso chegasse ao cronograma de fabricação.</p></section>
+<section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Um painel de BI que transforma a extração de pendências do ERP numa leitura de SLA. A base sai de um relatório do ERP, passa por uma camada curada e alimenta o modelo do painel. Cada lote recebe um status de prazo (crítico, em atenção ou dentro do prazo) e é cruzado com obra, etapa da pendência, centro de custo, fornecedor e mês de entrada. As telas foram desenhadas em HTML sobre o design system de BI da empresa, em quatro páginas navegáveis: uma capa com os totais, a divisão por status, o percentual dentro do prazo ao lado da meta e o risco operacional; uma visão detalhada para cada obra monitorada; e uma análise consolidada que compara as obras, aponta a área responsável por cada gargalo, projeta a tendência de lotes críticos e propõe um plano de ação priorizado. O painel também sugere quatro indicadores para a etapa seguinte: tempo médio em fila, taxa de escalada para crítico, carga de inspeção por inspetor e taxa de reinspeção.</p><figure class="ilustracao ilustracao-painel"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Pendências de recebimento: prazo por etapa</span></div><div class="janela-corpo"><dl class="painel-indicadores"><div><dt>Lotes pendentes</dt><dd>48</dd></div><div><dt>Críticos</dt><dd>9</dd></div><div><dt>Em atenção</dt><dd>14</dd></div><div><dt>Dentro do prazo</dt><dd>25</dd></div></dl><ul class="painel-barras"><li><span class="barra-rotulo">Análise técnica</span><span class="barra-trilha" aria-hidden="true"><span class="barra larg-45"></span></span><span class="barra-valor">44</span></li><li><span class="barra-rotulo">Inspeção</span><span class="barra-trilha" aria-hidden="true"><span class="barra larg-55"></span></span><span class="barra-valor">55</span></li><li><span class="barra-rotulo">Certificação</span><span class="barra-trilha" aria-hidden="true"><span class="barra larg-50"></span></span><span class="barra-valor">50</span></li><li><span class="barra-rotulo">Terceiros</span><span class="barra-trilha" aria-hidden="true"><span class="barra larg-75"></span></span><span class="barra-valor">75</span></li></ul></div></div><figcaption>Visão de um dia fictício. Os indicadores contam lotes por status; as barras mostram a parcela dentro do prazo em cada etapa. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+<section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>A base de pendências sai de um relatório do ERP e passa por uma camada curada antes de entrar no modelo. O projeto separa dado bruto, dado curado, design e documentação, e registra um catálogo de dados com a volumetria das tabelas.</li><li>Cada lote pendente recebe um status de prazo, crítico, em atenção ou dentro do prazo, e é classificado pela etapa em que está parado: análise técnica da engenharia, inspeção de recebimento, carta e carimbo da certificadora ou retorno de terceiros.</li><li>A capa reúne o total de pendências, a divisão por status, o percentual dentro do prazo comparado à meta e o risco operacional, com atalho para cada obra e para a análise geral.</li><li>A visão de cada obra detalha os lotes por etapa, o percentual dentro do prazo, o cruzamento de centro de custo com status, o ranking de fornecedores por volume e as entradas mês a mês, com destaque para picos de chegada.</li><li>Quando uma obra concentra a maior parte das entradas num único mês, o painel sinaliza o risco de a fila de inspeção estourar nas semanas seguintes.</li><li>A análise consolidada compara as obras lado a lado, lista cada gargalo com a área responsável (engenharia, inspeção, qualidade ou suprimentos) e projeta a tendência de lotes críticos contra os que estão dentro do prazo.</li><li>Fecha com um plano de ação priorizado, que liga cada gargalo à área que precisa agir, e com a distância entre o percentual apurado e a meta de SLA.</li></ol></section>
+<section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>≥ 85%</strong> Meta de lotes resolvidos dentro do prazo <span class="metodo metodo-meta">meta</span><span class="detalhe">Alvo de SLA exibido na capa e no plano de ação, ao lado do percentual apurado.</span></li><li><strong>4</strong> Etapas de pendência rastreadas <span class="metodo metodo-medido">medido</span><span class="detalhe">Análise técnica da engenharia, inspeção de recebimento, carta e carimbo da certificadora e retorno de terceiros.</span></li></ul><p class="qualitativo">Transformou a lista de pendências do ERP numa leitura única de prazo: onde cada lote está parado, há quanto tempo, de qual obra e fornecedor, e qual área precisa agir. A primeira leitura já apontou a etapa que mais represava lotes e uma obra que concentrou a maior parte das entradas num único mês, e virou base de um plano de ação priorizado.</p></section>
+<section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+<section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Dados</dt><dd><ul class="stack"><li>Excel</li><li>Power Query</li></ul><p class="uso">Relatório de pendências extraído do ERP, tratado numa base curada e carregado no modelo, com catálogo de dados e volumetria documentados.</p></dd></div><div><dt>Modelo e indicadores</dt><dd><ul class="stack"><li>Power BI</li><li>DAX</li></ul><p class="uso">Status de prazo por lote e agregações por obra, etapa, centro de custo, fornecedor e mês de entrada.</p></dd></div><div><dt>Telas</dt><dd><ul class="stack"><li>HTML5</li><li>CSS3</li><li>SVG</li><li>JavaScript</li></ul><p class="uso">Quatro páginas navegáveis no design system de BI da empresa, com gráficos em SVG embutido e navegação entre telas sem biblioteca externa.</p></dd></div></dl></section>
+
+<nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="myfinances.html"><span>← Anterior · P-17</span>MyFinances — finanças pessoais e da família</a><a class="proximo" href="transcritor-local-audio.html"><span>Próximo · P-19 →</span>Transcritor Local de Áudio</a></nav>
+</div>
 </main>
 <footer class="rodape">
-  <div class="interno">
-    <p class="rodape-nome">Luiz Gustavo de Castro</p>
-    <p>Atualizado em <span class="mono">2026-10-13</span>. Cada métrica indica se é medida, estimada ou meta.</p>
-  </div>
+<div class="container">
+<p class="rodape-nome">Luiz Gustavo de Castro</p>
+<p>Atualizado em 2026-10-13. Cada métrica indica se é medida, estimada ou meta.</p>
+<p>Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p>
+</div>
 </footer>
 </body>
 </html>

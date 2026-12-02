@@ -3,56 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Kit Base para Sites — Luiz Gustavo de Castro</title>
 <meta name="description" content="Template reutilizável para montar sites trocando 3 arquivos (configuração, projetos, serviços).">
-<meta name="theme-color" content="#141821">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Kit Base para Sites">
 <meta property="og:description" content="Template reutilizável para montar sites trocando 3 arquivos (configuração, projetos, serviços).">
 <meta property="og:url" content="https://luizgscastro.github.io/projetos/kit-base-sites.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="topo">
-  <div class="interno topo-interno">
-    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
-    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
-  </div>
+<div class="container topo-interno">
+<a class="marca" href="../index.html">Luiz Gustavo de Castro</a>
+<nav class="topo-nav" aria-label="Principal"><a href="../trabalhos.html">Trabalhos</a><a href="../index.html#o-que-faco">O que eu faço</a><a href="../index.html#trajetoria">Trajetória</a><a href="../index.html#contato">Contato</a></nav>
+<div class="topo-tema"><button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></div>
+</div>
 </header>
-<main id="conteudo">
-  <section class="case-hero" aria-labelledby="titulo-case">
-    <div class="faixa-grade" aria-hidden="true"></div>
-    <div class="esteira-brilho" aria-hidden="true"></div>
-    <div class="interno case-hero-interno">
-      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
-      <p class="case-codigo"><span class="codigo">P-23</span><span class="sobrelinha">Ferramentas de engenharia</span></p>
-      <h1 id="titulo-case">Kit Base para Sites</h1>
-      <p class="subtitulo">Template reutilizável para montar sites trocando 3 arquivos (configuração, projetos, serviços).</p>
-      <ul class="selos" aria-label="Resumo do projeto">
-        <li>Projeto pessoal</li><li>desde set/2026</li>
-      </ul>
-    </div>
-  </section>
-  <div class="case">
-    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Cada site novo era montado do zero; código duplicado entre projetos.</p></section>
-    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Base reutilizável para montar sites de portfólio e institucionais trocando 3 arquivos: configuração, projetos e serviços. Nenhum texto vive dentro de componente. A configuração declara nome, contato, redes, menu, tema e quais seções existem; a página inicial lê essa lista e monta as seções na ordem, então remover uma seção é apagar uma palavra. Os temas são conjuntos de tokens de cor: trocar o tema repinta o site inteiro, porque todo componente usa tokens, nunca cor literal. Um vocabulário de componentes de animação (revelação, palavras divididas, faixa contínua, botão magnético e cantos de painel) mantém o ritmo visual entre seções, e rolagem suave e animações desligam com movimento reduzido. O site sai em HTML estático, funciona sem JavaScript e é indexável. Todas as dependências têm licença permissiva, registradas num inventário de terceiros, e um guia orienta a procedência de cada imagem, vídeo ou modelo 3D.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Um site novo em três arquivos</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Copiar o kit</strong><span>Ponto de partida com seções, temas e animações prontos.</span></li><li><strong>Editar a configuração</strong><span>Nome, contato, menu, tema e lista de seções do cliente.</span></li><li><strong>Preencher o conteúdo</strong><span>Projetos e serviços em dois arquivos de dados.</span></li><li><strong>Escolher o tema</strong><span>Um conjunto de tokens repinta o site inteiro.</span></li><li><strong>Gerar o site</strong><span>HTML estático, indexável e funcional sem JavaScript.</span></li></ol></div></div><figcaption>Passos para montar o site de um cliente fictício a partir do kit. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
-    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>Copia-se o kit e edita-se o arquivo de configuração: nome, cargo, chamada, contato, redes, menu, tema e a lista de seções que entram no site.</li><li>Os conteúdos de projetos e de serviços ficam em dois arquivos de dados, separados dos componentes.</li><li>A página inicial percorre a lista de seções e monta abertura, sobre, serviços, trabalhos e contato na ordem declarada. Reordenar o site é reordenar a lista.</li><li>O tema escolhido aplica um conjunto de tokens de cor em todo o site. O tema de um cliente novo é uma entrada a mais, com as cores dele.</li><li>Seções novas se compõem com os componentes de animação do kit, em vez de animação escrita à mão. O texto dividido para animar continua íntegro para leitores de tela.</li><li>O build gera HTML estático pronto para qualquer CDN, sem servidor, com as fontes servidas do próprio domínio.</li></ol></section>
-    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><p class="qualitativo">Kit com as seções de abertura, sobre, serviços, trabalhos e contato, presets de tema claro e escuro, componentes de animação acessíveis, inventário de licenças das dependências e guias de publicação e de procedência de assets. Serviu de base para o site da academia.</p></section>
-    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
-    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Base</dt><dd><ul class="stack"><li>Next.js 16.3.5</li><li>React 19.2.8</li><li>TypeScript 5</li><li>Export estático</li></ul><p class="uso">App Router com saída em HTML estático; a página inicial monta as seções a partir da configuração do site.</p></dd></div><div><dt>Estilo e temas</dt><dd><ul class="stack"><li>Tailwind CSS 4</li><li>Tokens de cor</li></ul><p class="uso">Componentes usam só tokens de tema; trocar o tema repinta o site inteiro.</p></dd></div><div><dt>Animação</dt><dd><ul class="stack"><li>Motion 13.4</li><li>Lenis 1.3</li></ul><p class="uso">Vocabulário de animação reutilizável e rolagem suave, desligados quando o sistema pede movimento reduzido.</p></dd></div><div><dt>Ícones e utilitários</dt><dd><ul class="stack"><li>lucide-react</li><li>clsx</li><li>tailwind-merge</li></ul><p class="uso">Ícones com licença permissiva e composição de classes sem conflito.</p></dd></div></dl></section>
-    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Primeira versão em set/2026 (1 commit) <span class="metodo metodo-medido">medido</span></p></section>
-    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="sla-recebimento-nf.html"><span>← Anterior · P-22</span>Controle de SLA do Recebimento de NF</a><a class="proximo" href="plataforma-agentes-nuvem.html"><span>Próximo · P-24 →</span>Plataforma de Agentes de IA em Nuvem</a></nav>
-  </div>
+<main id="conteudo" tabindex="-1">
+<section class="case-topo" aria-labelledby="titulo-case">
+<div class="container">
+<p class="voltar"><a href="../trabalhos.html">← Todos os trabalhos</a></p>
+<p class="sobrelinha"><span class="case-codigo">P-24</span> · Ferramentas de engenharia</p>
+<h1 id="titulo-case">Kit Base para Sites</h1>
+<p class="subtitulo">Template reutilizável para montar sites trocando 3 arquivos (configuração, projetos, serviços).</p>
+<ul class="selos" aria-label="Resumo do projeto"><li>Projeto pessoal</li><li>desde set/2026</li></ul>
+</div>
+</section>
+<div class="container case">
+<section class="veja-funcionando" aria-labelledby="t-demo"><h2 id="t-demo">Veja funcionando</h2><p>Edite nome, serviços e projetos, troque o tema e a ordem das seções: o site de exemplo se remonta só a partir dos três arquivos de dados.</p><p><a class="botao botao-primario" href="../demos/kit-base-sites/">Abrir demonstração</a></p></section>
+<section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Cada site novo era montado do zero; código duplicado entre projetos.</p></section>
+<section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Base reutilizável para montar sites de portfólio e institucionais trocando 3 arquivos: configuração, projetos e serviços. Nenhum texto vive dentro de componente. A configuração declara nome, contato, redes, menu, tema e quais seções existem; a página inicial lê essa lista e monta as seções na ordem, então remover uma seção é apagar uma palavra. Os temas são conjuntos de tokens de cor: trocar o tema repinta o site inteiro, porque todo componente usa tokens, nunca cor literal. Um vocabulário de componentes de animação (revelação, palavras divididas, faixa contínua, botão magnético e cantos de painel) mantém o ritmo visual entre seções, e rolagem suave e animações desligam com movimento reduzido. O site sai em HTML estático, funciona sem JavaScript e é indexável. Todas as dependências têm licença permissiva, registradas num inventário de terceiros, e um guia orienta a procedência de cada imagem, vídeo ou modelo 3D.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Um site novo em três arquivos</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Copiar o kit</strong><span>Ponto de partida com seções, temas e animações prontos.</span></li><li><strong>Editar a configuração</strong><span>Nome, contato, menu, tema e lista de seções do cliente.</span></li><li><strong>Preencher o conteúdo</strong><span>Projetos e serviços em dois arquivos de dados.</span></li><li><strong>Escolher o tema</strong><span>Um conjunto de tokens repinta o site inteiro.</span></li><li><strong>Gerar o site</strong><span>HTML estático, indexável e funcional sem JavaScript.</span></li></ol></div></div><figcaption>Passos para montar o site de um cliente fictício a partir do kit. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+<section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>Copia-se o kit e edita-se o arquivo de configuração: nome, cargo, chamada, contato, redes, menu, tema e a lista de seções que entram no site.</li><li>Os conteúdos de projetos e de serviços ficam em dois arquivos de dados, separados dos componentes.</li><li>A página inicial percorre a lista de seções e monta abertura, sobre, serviços, trabalhos e contato na ordem declarada. Reordenar o site é reordenar a lista.</li><li>O tema escolhido aplica um conjunto de tokens de cor em todo o site. O tema de um cliente novo é uma entrada a mais, com as cores dele.</li><li>Seções novas se compõem com os componentes de animação do kit, em vez de animação escrita à mão. O texto dividido para animar continua íntegro para leitores de tela.</li><li>O build gera HTML estático pronto para qualquer CDN, sem servidor, com as fontes servidas do próprio domínio.</li></ol></section>
+<section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><p class="qualitativo">Kit com as seções de abertura, sobre, serviços, trabalhos e contato, presets de tema claro e escuro, componentes de animação acessíveis, inventário de licenças das dependências e guias de publicação e de procedência de assets. Serviu de base para o site da academia.</p></section>
+<section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+<section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Base</dt><dd><ul class="stack"><li>Next.js 16.3.5</li><li>React 19.2.8</li><li>TypeScript 5</li><li>Export estático</li></ul><p class="uso">App Router com saída em HTML estático; a página inicial monta as seções a partir da configuração do site.</p></dd></div><div><dt>Estilo e temas</dt><dd><ul class="stack"><li>Tailwind CSS 4</li><li>Tokens de cor</li></ul><p class="uso">Componentes usam só tokens de tema; trocar o tema repinta o site inteiro.</p></dd></div><div><dt>Animação</dt><dd><ul class="stack"><li>Motion 13.4</li><li>Lenis 1.3</li></ul><p class="uso">Vocabulário de animação reutilizável e rolagem suave, desligados quando o sistema pede movimento reduzido.</p></dd></div><div><dt>Ícones e utilitários</dt><dd><ul class="stack"><li>lucide-react</li><li>clsx</li><li>tailwind-merge</li></ul><p class="uso">Ícones com licença permissiva e composição de classes sem conflito.</p></dd></div></dl></section>
+<section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Primeira versão em set/2026 (1 commit) <span class="metodo metodo-medido">medido</span></p></section>
+<nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="sla-recebimento-nf.html"><span>← Anterior · P-23</span>Controle de SLA do Recebimento de NF</a><a class="proximo" href="plataforma-agentes-nuvem.html"><span>Próximo · P-25 →</span>Plataforma de Agentes de IA em Nuvem</a></nav>
+</div>
 </main>
 <footer class="rodape">
-  <div class="interno">
-    <p class="rodape-nome">Luiz Gustavo de Castro</p>
-    <p>Atualizado em <span class="mono">2026-10-13</span>. Cada métrica indica se é medida, estimada ou meta.</p>
-  </div>
+<div class="container">
+<p class="rodape-nome">Luiz Gustavo de Castro</p>
+<p>Atualizado em 2026-10-13. Cada métrica indica se é medida, estimada ou meta.</p>
+<p>Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p>
+</div>
 </footer>
 </body>
 </html>

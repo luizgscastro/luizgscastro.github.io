@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MyFinances — finanças pessoais e da família — Luiz Gustavo de Castro</title>
+<meta name="description" content="App de finanças pessoais e familiares, mobile-first, que lança gastos por conversa com IA e organiza cartões, faturas, contas do mês e o que cada pessoa deve.">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MyFinances — finanças pessoais e da família">
+<meta property="og:description" content="App de finanças pessoais e familiares, mobile-first, que lança gastos por conversa com IA e organiza cartões, faturas, contas do mês e o que cada pessoa deve.">
+<meta property="og:url" content="https://luizgscastro.github.io/projetos/myfinances.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+<div class="container topo-interno">
+<a class="marca" href="../index.html">Luiz Gustavo de Castro</a>
+<nav class="topo-nav" aria-label="Principal"><a href="../trabalhos.html">Trabalhos</a><a href="../index.html#o-que-faco">O que eu faço</a><a href="../index.html#trajetoria">Trajetória</a><a href="../index.html#contato">Contato</a></nav>
+<div class="topo-tema"><button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></div>
+</div>
+</header>
+<main id="conteudo" tabindex="-1">
+<section class="case-topo" aria-labelledby="titulo-case">
+<div class="container">
+<p class="voltar"><a href="../trabalhos.html">← Todos os trabalhos</a></p>
+<p class="sobrelinha"><span class="case-codigo">P-17</span> · Aplicações</p>
+<h1 id="titulo-case">MyFinances — finanças pessoais e da família</h1>
+<p class="subtitulo">App de finanças pessoais e familiares, mobile-first, que lança gastos por conversa com IA e organiza cartões, faturas, contas do mês e o que cada pessoa deve.</p>
+<ul class="selos" aria-label="Resumo do projeto"><li>Projeto pessoal</li><li>desde nov/2026</li></ul>
+</div>
+</section>
+<div class="container case">
+<section class="veja-funcionando" aria-labelledby="t-demo"><h2 id="t-demo">Veja funcionando</h2><p>Lance gastos fictícios por conversa e confirme: limite do cartão, fatura do ciclo, orçamento por categoria e cobrança de terceiro se atualizam na hora.</p><p><a class="botao botao-primario" href="../demos/myfinances/">Abrir demonstração</a></p></section>
+<section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Controlar o dinheiro da casa exigia juntar planilha, aplicativo do banco e mensagens: compra parcelada inflava o mês, gasto de cartão aparecia na fatura errada e cobrar quem usou o cartão de outra pessoa era trabalho manual. Os aplicativos do mercado resolviam partes isoladas e falhavam justamente em parcelas, faturas e divisão entre pessoas.</p></section>
+<section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Um web app instalável (PWA), mobile-first e em português, com cadastro aberto e os dados separados por lar. O gasto entra por conversa: a pessoa escreve, manda foto ou áudio, e a IA só age por ferramentas tipadas que chamam os mesmos casos de uso da tela, pedindo confirmação nas ações de maior impacto. O app organiza contas, cartões e faturas no ciclo certo, contas fixas do mês, orçamento por categoria, dívidas com terceiros com cobrança pronta e Pix, rateio, projeção, metas e conteúdo educativo. Os cartões podem entrar sozinhos pelo Open Finance, com cada parcela na fatura certa e sem duplicar. Dinheiro é sempre inteiro em centavos, cada escrita deixa trilha de auditoria e o isolamento entre lares é garantido no próprio banco, por políticas de linha.</p><figure class="ilustracao ilustracao-chat"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Lançamento por conversa</span></div><div class="janela-corpo"><ol class="chat"><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Gastei 50 no mercado no cartão</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Lanço 50,00 em Alimentação no cartão principal, fatura de janeiro. Confirma?</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Confirma</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Pronto. Restam 1.250,00 do orçamento de Alimentação neste mês.</p></li></ol></div></div><figcaption>Um gasto lançado por mensagem, com confirmação antes de gravar. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+<section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>A pessoa escreve &quot;gastei 50 no mercado&quot; no chat. A IA interpreta valor, categoria e conta e propõe o lançamento; acima do limite definido, ele só é gravado depois da confirmação.</li><li>Cada compra no cartão cai na fatura do ciclo certo, e a compra parcelada gera a previsão das parcelas seguintes. Quando a parcela real chega pela integração, ela toma o lugar da prevista.</li><li>As contas fixas do mês aparecem como paga, a pagar ou atrasada. A conta de valor variável pede o valor que veio na hora de marcar como paga.</li><li>Quem usa o cartão de outra pessoa vira um débito de terceiro: o app monta a cobrança do mês com o extrato e o Pix, e a pessoa responde por uma página própria, sem precisar de conta.</li><li>O banco isola cada lar com políticas por linha, e o app conecta com um papel que não pode contornar essas políticas. Um teste prova o isolamento até com conexão de superusuário.</li><li>Uma checagem automática a cada publicação barra segredo colado no código, arquivo de ambiente versionado, tabela sem isolamento e dependência com falha grave.</li></ol></section>
+<section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>814</strong> Testes automatizados verdes <span class="metodo metodo-medido">medido</span><span class="detalhe">Testes unitários, de propriedade para dinheiro e rateio, de banco com lar cruzado e de ponta a ponta no build de produção, rodados a cada entrega.</span></li></ul><p class="qualitativo">Está em uso pelo dono com os cartões sincronizados pelo Open Finance: as compras parceladas passaram a cair na fatura certa, as contas do mês mostram o que falta pagar e a cobrança mensal de terceiros sai pronta para enviar.</p></section>
+<section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+<section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Interface</dt><dd><ul class="stack"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS 4</li><li>shadcn/ui</li><li>Recharts</li><li>PWA</li></ul><p class="uso">App instalável e mobile-first em português, com tema claro e escuro e contraste AA medido por teste.</p></dd></div><div><dt>Dados</dt><dd><ul class="stack"><li>Drizzle ORM</li><li>PostgreSQL (Neon)</li></ul><p class="uso">Valores em centavos inteiros, trilha de auditoria em cada escrita e isolamento por lar com políticas por linha.</p></dd></div><div><dt>IA</dt><dd><ul class="stack"><li>Claude (tool use)</li><li>Zod</li></ul><p class="uso">A IA só age por ferramentas tipadas e validadas, que chamam os mesmos casos de uso da tela.</p></dd></div><div><dt>Plataforma</dt><dd><ul class="stack"><li>Better Auth</li><li>Inngest</li><li>Open Finance</li><li>Vercel</li></ul><p class="uso">Cadastro com verificação e 2FA, sincronização diária dos cartões, cobrança e alertas agendados.</p></dd></div><div><dt>Qualidade</dt><dd><ul class="stack"><li>Vitest</li><li>fast-check</li><li>Playwright</li></ul><p class="uso">Testes de propriedade para dinheiro e rateio, testes de banco com lar cruzado e de ponta a ponta no build de produção.</p></dd></div></dl></section>
+<section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>139 commits em cerca de 3 semanas (nov-dez/2026), com 21 entregas registradas no changelog <span class="metodo metodo-medido">medido</span></p></section>
+<nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="cacador-melhorias.html"><span>← Anterior · P-16</span>Caçador de Melhorias Não Registradas</a><a class="proximo" href="painel-sla-pendencias-almoxarifado.html"><span>Próximo · P-18 →</span>Painel de SLA das Pendências do Almoxarifado</a></nav>
+</div>
+</main>
+<footer class="rodape">
+<div class="container">
+<p class="rodape-nome">Luiz Gustavo de Castro</p>
+<p>Atualizado em 2026-10-13. Cada métrica indica se é medida, estimada ou meta.</p>
+<p>Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p>
+</div>
+</footer>
+</body>
+</html>
+

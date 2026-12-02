@@ -3,56 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Hub da Liderança de Produção — Luiz Gustavo de Castro</title>
 <meta name="description" content="PWA de tablet que centraliza para a liderança acesso aos sistemas e indicadores em tempo real.">
-<meta name="theme-color" content="#141821">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Hub da Liderança de Produção">
 <meta property="og:description" content="PWA de tablet que centraliza para a liderança acesso aos sistemas e indicadores em tempo real.">
 <meta property="og:url" content="https://luizgscastro.github.io/projetos/hub-lideranca-producao.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="topo">
-  <div class="interno topo-interno">
-    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
-    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
-  </div>
+<div class="container topo-interno">
+<a class="marca" href="../index.html">Luiz Gustavo de Castro</a>
+<nav class="topo-nav" aria-label="Principal"><a href="../trabalhos.html">Trabalhos</a><a href="../index.html#o-que-faco">O que eu faço</a><a href="../index.html#trajetoria">Trajetória</a><a href="../index.html#contato">Contato</a></nav>
+<div class="topo-tema"><button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></div>
+</div>
 </header>
-<main id="conteudo">
-  <section class="case-hero" aria-labelledby="titulo-case">
-    <div class="faixa-grade" aria-hidden="true"></div>
-    <div class="esteira-brilho" aria-hidden="true"></div>
-    <div class="interno case-hero-interno">
-      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
-      <p class="case-codigo"><span class="codigo">P-02</span><span class="sobrelinha">Aplicações</span></p>
-      <h1 id="titulo-case">Hub da Liderança de Produção</h1>
-      <p class="subtitulo">PWA de tablet que centraliza para a liderança acesso aos sistemas e indicadores em tempo real.</p>
-      <ul class="selos" aria-label="Resumo do projeto">
-        <li>Delp Engenharia</li><li>ago/2026 – set/2026</li>
-      </ul>
-    </div>
-  </section>
-  <div class="case">
-    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>A liderança de produção consultava cerca de 2.700 planilhas, vários sistemas e visões que não batiam entre si; coletores e tablets rodavam aplicações descontinuadas.</p></section>
-    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Um aplicativo web instalável no tablet (PWA) que vira o ponto único da liderança de produção. A tela inicial reúne atalhos para os sistemas da empresa e para os aplicativos do tablet, e cada perfil (gestão, liderança, planejamento e análise) vê só os módulos que lhe cabem. Os módulos trazem o quadro de horas por projeto, que reúne num lugar só o controle antes espalhado em cerca de 2.700 planilhas encadeadas, a taxa de ocupação e o retrabalho com os principais motivos de parada, o programado contra o realizado da programação diária e o acompanhamento dos marcos de início e fim de cada subconjunto. O front-end usa React, Vite e Tailwind com componentes shadcn/ui; o servidor em Express expõe rotas tipadas com tRPC e grava em PostgreSQL pelo Drizzle ORM. Scripts de carga e a importação pela própria tela, com prévia antes de gravar, alimentam o banco. As regras de cálculo foram conferidas contra as planilhas de origem e ficaram cobertas por testes no Vitest. Dados pessoais ficam fora do repositório, e cada lançamento grava autor e trilha de auditoria.</p><figure class="ilustracao ilustracao-tela"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Marcos da semana no tablet do líder</span></div><div class="janela-corpo"><div class="tela-rolagem" tabindex="0" role="region" aria-label="Tabela ilustrativa"><table class="tela"><thead><tr><th scope="col">Subconjunto</th><th scope="col">Início previsto</th><th scope="col">Fim previsto</th><th scope="col">Situação</th></tr></thead><tbody><tr><td>Subconjunto A</td><td>Semana 10</td><td>Semana 12</td><td>Concluído</td></tr><tr><td>Subconjunto B</td><td>Semana 11</td><td>Semana 13</td><td>Em execução</td></tr><tr><td>Subconjunto C</td><td>Semana 12</td><td>Semana 14</td><td>A iniciar</td></tr><tr><td>Subconjunto D</td><td>Semana 13</td><td>Semana 15</td><td>A iniciar</td></tr></tbody></table></div></div></div><figcaption>Cada subconjunto com a semana prevista de início e de fim e a situação lançada pelo líder no próprio cartão. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
-    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>A administração cadastra usuários e perfis. Uma matriz de permissões por módulo define quem lê e quem edita.</li><li>Scripts de carga em TypeScript e a importação pela tela levam ao PostgreSQL as extrações do ERP e as planilhas do planejamento. A importação mostra uma prévia e recusa a carga que tiraria de vigência mais de 40% dos itens das semanas do arquivo.</li><li>O líder abre o app no tablet e encontra os atalhos e os módulos do seu perfil, com navegação por toque e filtros por semana, área, célula e projeto.</li><li>O quadro de horas e os indicadores de ocupação e retrabalho aplicam as mesmas regras das planilhas de origem, conferidas número a número antes da entrega.</li><li>No programado contra o realizado, a aderência de cada dia compara o que foi programado com o que foi concluído, com recorte por projeto, célula e turno.</li><li>No módulo de marcos, o planejamento carrega o plano da semana com a imagem de cada folha de desenho, e o líder registra no próprio cartão o início e o fim de cada marco. Data lançada só muda com permissão de edição.</li><li>Cada lançamento grava autor e momento numa trilha de auditoria, e recarregar o plano da semana não duplica registros.</li></ol></section>
-    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>222</strong> Arquivos conferidos na migração para código próprio <span class="metodo metodo-medido">medido</span><span class="detalhe">Na passagem da primeira versão para o repositório próprio, cada arquivo exportado foi conferido por hash SHA-256 contra o manifesto da exportação antes da reconstrução.</span></li></ul><p class="qualitativo">Entregou à liderança de produção um ponto único no tablet: atalhos para os sistemas, quadro de horas por projeto, ocupação e retrabalho, programado contra realizado e marcos de cada subconjunto com lançamento pelo próprio líder.</p></section>
-    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
-    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Interface</dt><dd><ul class="stack"><li>React 19</li><li>Vite 7</li><li>Tailwind CSS 4</li><li>shadcn/ui</li><li>Recharts</li><li>PWA</li></ul><p class="uso">Telas de toque para tablet, instaláveis como aplicativo, com gráficos e visualização em cartões, lista ou tabela.</p></dd></div><div><dt>API</dt><dd><ul class="stack"><li>Express</li><li>tRPC 11</li><li>Zod</li><li>TanStack Query</li></ul><p class="uso">Contratos tipados de ponta a ponta entre tela e servidor, validação de entrada e cache das consultas no cliente.</p></dd></div><div><dt>Dados</dt><dd><ul class="stack"><li>PostgreSQL</li><li>Drizzle ORM</li><li>TypeScript 5.9</li></ul><p class="uso">Esquema versionado por migrações, scripts de carga das extrações e trilha de auditoria de cada lançamento.</p></dd></div><div><dt>Qualidade e testes</dt><dd><ul class="stack"><li>Vitest</li><li>pnpm</li></ul><p class="uso">Testes das regras de cálculo, de permissão e das cargas, checagem de tipos e dependências fixadas antes de cada publicação.</p></dd></div></dl></section>
-    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Protótipo numa plataforma de IA generativa e reconstrução em código próprio entre ago e set/2026 <span class="metodo metodo-estimado">estimado</span></p></section>
-    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="assistente-hora-extra.html"><span>← Anterior · P-01</span>Assistente de Hora Extra</a><a class="proximo" href="plataforma-dashboards-fabricacao.html"><span>Próximo · P-03 →</span>Plataforma de Dashboards de Fabricação</a></nav>
-  </div>
+<main id="conteudo" tabindex="-1">
+<section class="case-topo" aria-labelledby="titulo-case">
+<div class="container">
+<p class="voltar"><a href="../trabalhos.html">← Todos os trabalhos</a></p>
+<p class="sobrelinha"><span class="case-codigo">P-02</span> · Aplicações</p>
+<h1 id="titulo-case">Hub da Liderança de Produção</h1>
+<p class="subtitulo">PWA de tablet que centraliza para a liderança acesso aos sistemas e indicadores em tempo real.</p>
+<ul class="selos" aria-label="Resumo do projeto"><li>Delp Engenharia</li><li>ago/2026 – set/2026</li></ul>
+</div>
+</section>
+<div class="container case">
+
+<section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>A liderança de produção consultava cerca de 2.700 planilhas, vários sistemas e visões que não batiam entre si; coletores e tablets rodavam aplicações descontinuadas.</p></section>
+<section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Um aplicativo web instalável no tablet (PWA) que vira o ponto único da liderança de produção. A tela inicial reúne atalhos para os sistemas da empresa e para os aplicativos do tablet, e cada perfil (gestão, liderança, planejamento e análise) vê só os módulos que lhe cabem. Os módulos trazem o quadro de horas por projeto, que reúne num lugar só o controle antes espalhado em cerca de 2.700 planilhas encadeadas, a taxa de ocupação e o retrabalho com os principais motivos de parada, o programado contra o realizado da programação diária e o acompanhamento dos marcos de início e fim de cada subconjunto. O front-end usa React, Vite e Tailwind com componentes shadcn/ui; o servidor em Express expõe rotas tipadas com tRPC e grava em PostgreSQL pelo Drizzle ORM. Scripts de carga e a importação pela própria tela, com prévia antes de gravar, alimentam o banco. As regras de cálculo foram conferidas contra as planilhas de origem e ficaram cobertas por testes no Vitest. Dados pessoais ficam fora do repositório, e cada lançamento grava autor e trilha de auditoria.</p><figure class="ilustracao ilustracao-tela"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Marcos da semana no tablet do líder</span></div><div class="janela-corpo"><div class="tela-rolagem" tabindex="0" role="region" aria-label="Tabela ilustrativa"><table class="tela"><thead><tr><th scope="col">Subconjunto</th><th scope="col">Início previsto</th><th scope="col">Fim previsto</th><th scope="col">Situação</th></tr></thead><tbody><tr><td>Subconjunto A</td><td>Semana 10</td><td>Semana 12</td><td>Concluído</td></tr><tr><td>Subconjunto B</td><td>Semana 11</td><td>Semana 13</td><td>Em execução</td></tr><tr><td>Subconjunto C</td><td>Semana 12</td><td>Semana 14</td><td>A iniciar</td></tr><tr><td>Subconjunto D</td><td>Semana 13</td><td>Semana 15</td><td>A iniciar</td></tr></tbody></table></div></div></div><figcaption>Cada subconjunto com a semana prevista de início e de fim e a situação lançada pelo líder no próprio cartão. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+<section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>A administração cadastra usuários e perfis. Uma matriz de permissões por módulo define quem lê e quem edita.</li><li>Scripts de carga em TypeScript e a importação pela tela levam ao PostgreSQL as extrações do ERP e as planilhas do planejamento. A importação mostra uma prévia e recusa a carga que tiraria de vigência mais de 40% dos itens das semanas do arquivo.</li><li>O líder abre o app no tablet e encontra os atalhos e os módulos do seu perfil, com navegação por toque e filtros por semana, área, célula e projeto.</li><li>O quadro de horas e os indicadores de ocupação e retrabalho aplicam as mesmas regras das planilhas de origem, conferidas número a número antes da entrega.</li><li>No programado contra o realizado, a aderência de cada dia compara o que foi programado com o que foi concluído, com recorte por projeto, célula e turno.</li><li>No módulo de marcos, o planejamento carrega o plano da semana com a imagem de cada folha de desenho, e o líder registra no próprio cartão o início e o fim de cada marco. Data lançada só muda com permissão de edição.</li><li>Cada lançamento grava autor e momento numa trilha de auditoria, e recarregar o plano da semana não duplica registros.</li></ol></section>
+<section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>222</strong> Arquivos conferidos na migração para código próprio <span class="metodo metodo-medido">medido</span><span class="detalhe">Na passagem da primeira versão para o repositório próprio, cada arquivo exportado foi conferido por hash SHA-256 contra o manifesto da exportação antes da reconstrução.</span></li></ul><p class="qualitativo">Entregou à liderança de produção um ponto único no tablet: atalhos para os sistemas, quadro de horas por projeto, ocupação e retrabalho, programado contra realizado e marcos de cada subconjunto com lançamento pelo próprio líder.</p></section>
+<section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+<section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Interface</dt><dd><ul class="stack"><li>React 19</li><li>Vite 7</li><li>Tailwind CSS 4</li><li>shadcn/ui</li><li>Recharts</li><li>PWA</li></ul><p class="uso">Telas de toque para tablet, instaláveis como aplicativo, com gráficos e visualização em cartões, lista ou tabela.</p></dd></div><div><dt>API</dt><dd><ul class="stack"><li>Express</li><li>tRPC 11</li><li>Zod</li><li>TanStack Query</li></ul><p class="uso">Contratos tipados de ponta a ponta entre tela e servidor, validação de entrada e cache das consultas no cliente.</p></dd></div><div><dt>Dados</dt><dd><ul class="stack"><li>PostgreSQL</li><li>Drizzle ORM</li><li>TypeScript 5.9</li></ul><p class="uso">Esquema versionado por migrações, scripts de carga das extrações e trilha de auditoria de cada lançamento.</p></dd></div><div><dt>Qualidade e testes</dt><dd><ul class="stack"><li>Vitest</li><li>pnpm</li></ul><p class="uso">Testes das regras de cálculo, de permissão e das cargas, checagem de tipos e dependências fixadas antes de cada publicação.</p></dd></div></dl></section>
+<section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Protótipo numa plataforma de IA generativa e reconstrução em código próprio entre ago e set/2026 <span class="metodo metodo-estimado">estimado</span></p></section>
+<nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="assistente-hora-extra.html"><span>← Anterior · P-01</span>Assistente de Hora Extra</a><a class="proximo" href="plataforma-dashboards-fabricacao.html"><span>Próximo · P-03 →</span>Plataforma de Dashboards de Fabricação</a></nav>
+</div>
 </main>
 <footer class="rodape">
-  <div class="interno">
-    <p class="rodape-nome">Luiz Gustavo de Castro</p>
-    <p>Atualizado em <span class="mono">2026-10-13</span>. Cada métrica indica se é medida, estimada ou meta.</p>
-  </div>
+<div class="container">
+<p class="rodape-nome">Luiz Gustavo de Castro</p>
+<p>Atualizado em 2026-10-13. Cada métrica indica se é medida, estimada ou meta.</p>
+<p>Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p>
+</div>
 </footer>
 </body>
 </html>

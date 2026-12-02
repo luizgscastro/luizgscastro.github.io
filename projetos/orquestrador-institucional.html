@@ -3,56 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Orquestrador Conversacional Institucional — Luiz Gustavo de Castro</title>
 <meta name="description" content="Agente geral que respondia sobre a empresa (políticas, ferramentas) e delegava assuntos de setor para agentes especializados.">
-<meta name="theme-color" content="#141821">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Orquestrador Conversacional Institucional">
 <meta property="og:description" content="Agente geral que respondia sobre a empresa (políticas, ferramentas) e delegava assuntos de setor para agentes especializados.">
 <meta property="og:url" content="https://luizgscastro.github.io/projetos/orquestrador-institucional.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="topo">
-  <div class="interno topo-interno">
-    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
-    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
-  </div>
+<div class="container topo-interno">
+<a class="marca" href="../index.html">Luiz Gustavo de Castro</a>
+<nav class="topo-nav" aria-label="Principal"><a href="../trabalhos.html">Trabalhos</a><a href="../index.html#o-que-faco">O que eu faço</a><a href="../index.html#trajetoria">Trajetória</a><a href="../index.html#contato">Contato</a></nav>
+<div class="topo-tema"><button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></div>
+</div>
 </header>
-<main id="conteudo">
-  <section class="case-hero" aria-labelledby="titulo-case">
-    <div class="faixa-grade" aria-hidden="true"></div>
-    <div class="esteira-brilho" aria-hidden="true"></div>
-    <div class="interno case-hero-interno">
-      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
-      <p class="case-codigo"><span class="codigo">P-29</span><span class="sobrelinha">IA e agentes</span></p>
-      <h1 id="titulo-case">Orquestrador Conversacional Institucional</h1>
-      <p class="subtitulo">Agente geral que respondia sobre a empresa (políticas, ferramentas) e delegava assuntos de setor para agentes especializados.</p>
-      <ul class="selos" aria-label="Resumo do projeto">
-        <li>Delp Engenharia</li><li>jun/2026 – jun/2026</li>
-      </ul>
-    </div>
-  </section>
-  <div class="case">
-    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Empresa precisava de ponto centralizado para esclarecer dúvidas sobre políticas e ferramentas.</p></section>
-    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Agente institucional no Copilot Studio que respondia sobre a empresa (identidade, conduta, políticas de TI e ferramentas) e encaminhava assuntos de setor para agentes especializados conectados. A orquestração generativa respondia direto da base de conhecimento, com 12 documentos oficiais e o site institucional, seguindo uma ordem de prioridade entre fontes definida nas instruções. Tópicos estruturados cuidavam do que precisava de forma fixa: boas-vindas com sugestões, cartão de atalhos para os sistemas do dia a dia e registro das perguntas não compreendidas numa lista do SharePoint, por um fluxo do Power Automate, para melhorar a base. As instruções recusavam dados pessoais sensíveis e redirecionavam perguntas fora do escopo. A delegação entre agentes mostrou o limite que virou a lição deste case: o repasse entre agentes leva só texto, e cartões e fluxos interativos do agente conectado não passavam. O conteúdo institucional foi reaproveitado no Assistente de Hora Extra, onde cartões e fluxos rodam de forma nativa.</p><figure class="ilustracao ilustracao-chat"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Pergunta institucional e encaminhamento a um setor</span></div><div class="janela-corpo"><ol class="chat"><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Quais sistemas eu uso no dia a dia?</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Separei os atalhos das ferramentas mais usadas: abertura de chamados, intranet e site da empresa, entre outros.</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>E para pedir hora extra no sábado?</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Esse assunto é do assistente de hora extra. Vou encaminhar a conversa para ele continuar com você.</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Posso mandar meu documento de identidade por aqui?</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Não. Por segurança, não recebo documentos pessoais neste canal. Procure o RH pelo canal oficial.</p></li></ol></div></div><figcaption>Conversa fictícia: atalhos de ferramentas, encaminhamento de assunto de setor e recusa de dado pessoal. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
-    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>A pergunta chegava pelo Teams. A orquestração generativa buscava a resposta na base institucional seguindo a prioridade das instruções: documento oficial antes do site, e o site antes do conhecimento geral do modelo.</li><li>Assuntos de setor eram delegados a agentes conectados. Na prática, a escolha acontecia pela descrição de cada conexão, e não pelo tópico de roteamento, que ficou como reserva.</li><li>Um tópico fixo mostrava o cartão de ferramentas, com 7 atalhos para os sistemas do dia a dia, e o cartão de boas-vindas oferecia sugestões clicáveis na primeira interação.</li><li>O que o agente não entendia caía no tópico de fallback: um fluxo do Power Automate gravava a pergunta numa lista do SharePoint, e o usuário era orientado a abrir chamado ou procurar o setor.</li><li>Cada alteração seguia o ciclo baixar, editar o YAML, validar sem erros, enviar ao rascunho e publicar só com aviso, com cópia de segurança antes de cada edição.</li><li>Nos testes, o agente principal roubava o turno no meio dos fluxos interativos do agente conectado. Uma regra de continuidade nas instruções e a conexão configurada para não aceitar interrupção seguraram o fluxo.</li><li>O limite de fundo persistiu: o repasse entre agentes leva só texto, sem cartões nem fluxos. A saída foi levar o conteúdo institucional para dentro do Assistente de Hora Extra, onde cartões e fluxos rodam de forma nativa.</li></ol></section>
-    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>11 de 11</strong> Casos do teste de aceite com o comportamento esperado <span class="metodo metodo-medido">medido</span><span class="detalhe">Onze perguntas de referência cobriram conhecimento institucional, cartão de ferramentas, encaminhamento a setor, recusa de dado pessoal sensível e pergunta fora do escopo; todas tiveram a resposta esperada.</span></li><li><strong>pelo menos 9 de 11</strong> Critério mínimo do teste de aceite <span class="metodo metodo-meta">meta</span><span class="detalhe">Número mínimo de casos com o comportamento esperado que a especificação exigia antes de publicar o agente.</span></li></ul><p class="qualitativo">Agente com base institucional, cartão de ferramentas, boas-vindas e registro de perguntas sem resposta, com 11 de 11 casos no teste de aceite. A lição ficou documentada com sintoma, causa e correção: fluxos interativos devem rodar de forma nativa no agente que o usuário acessa, e não atrás de um agente conectado. O conteúdo seguiu para o Assistente de Hora Extra.</p></section>
-    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
-    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Agente</dt><dd><ul class="stack"><li>Copilot Studio</li><li>Orquestração generativa</li><li>Agentes conectados</li><li>YAML declarativo</li><li>Claude Sonnet 4.6</li></ul><p class="uso">Instruções, tópicos e conexões versionados em YAML; respostas generativas ancoradas na base e delegação a agentes de setor.</p></dd></div><div><dt>Interface</dt><dd><ul class="stack"><li>Microsoft Teams</li><li>Adaptive Cards</li></ul><p class="uso">Canal da conversa, com cartão de boas-vindas e cartão de ferramentas.</p></dd></div><div><dt>Automação e registro</dt><dd><ul class="stack"><li>Power Automate</li><li>SharePoint</li></ul><p class="uso">Fluxo que grava as perguntas não compreendidas numa lista, insumo para melhorar a base de conhecimento.</p></dd></div></dl></section>
-    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Especificação, implementação e descontinuação em junho 2026 <span class="metodo metodo-estimado">estimado</span></p></section>
-    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="apuracao-carregamento-fabril.html"><span>← Anterior · P-28</span>Apuração Mensal do Carregamento Fabril</a></nav>
-  </div>
+<main id="conteudo" tabindex="-1">
+<section class="case-topo" aria-labelledby="titulo-case">
+<div class="container">
+<p class="voltar"><a href="../trabalhos.html">← Todos os trabalhos</a></p>
+<p class="sobrelinha"><span class="case-codigo">P-30</span> · IA e agentes</p>
+<h1 id="titulo-case">Orquestrador Conversacional Institucional</h1>
+<p class="subtitulo">Agente geral que respondia sobre a empresa (políticas, ferramentas) e delegava assuntos de setor para agentes especializados.</p>
+<ul class="selos" aria-label="Resumo do projeto"><li>Delp Engenharia</li><li>jun/2026 – jun/2026</li></ul>
+</div>
+</section>
+<div class="container case">
+
+<section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Empresa precisava de ponto centralizado para esclarecer dúvidas sobre políticas e ferramentas.</p></section>
+<section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Agente institucional no Copilot Studio que respondia sobre a empresa (identidade, conduta, políticas de TI e ferramentas) e encaminhava assuntos de setor para agentes especializados conectados. A orquestração generativa respondia direto da base de conhecimento, com 12 documentos oficiais e o site institucional, seguindo uma ordem de prioridade entre fontes definida nas instruções. Tópicos estruturados cuidavam do que precisava de forma fixa: boas-vindas com sugestões, cartão de atalhos para os sistemas do dia a dia e registro das perguntas não compreendidas numa lista do SharePoint, por um fluxo do Power Automate, para melhorar a base. As instruções recusavam dados pessoais sensíveis e redirecionavam perguntas fora do escopo. A delegação entre agentes mostrou o limite que virou a lição deste case: o repasse entre agentes leva só texto, e cartões e fluxos interativos do agente conectado não passavam. O conteúdo institucional foi reaproveitado no Assistente de Hora Extra, onde cartões e fluxos rodam de forma nativa.</p><figure class="ilustracao ilustracao-chat"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Pergunta institucional e encaminhamento a um setor</span></div><div class="janela-corpo"><ol class="chat"><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Quais sistemas eu uso no dia a dia?</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Separei os atalhos das ferramentas mais usadas: abertura de chamados, intranet e site da empresa, entre outros.</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>E para pedir hora extra no sábado?</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Esse assunto é do assistente de hora extra. Vou encaminhar a conversa para ele continuar com você.</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Posso mandar meu documento de identidade por aqui?</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Não. Por segurança, não recebo documentos pessoais neste canal. Procure o RH pelo canal oficial.</p></li></ol></div></div><figcaption>Conversa fictícia: atalhos de ferramentas, encaminhamento de assunto de setor e recusa de dado pessoal. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+<section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>A pergunta chegava pelo Teams. A orquestração generativa buscava a resposta na base institucional seguindo a prioridade das instruções: documento oficial antes do site, e o site antes do conhecimento geral do modelo.</li><li>Assuntos de setor eram delegados a agentes conectados. Na prática, a escolha acontecia pela descrição de cada conexão, e não pelo tópico de roteamento, que ficou como reserva.</li><li>Um tópico fixo mostrava o cartão de ferramentas, com 7 atalhos para os sistemas do dia a dia, e o cartão de boas-vindas oferecia sugestões clicáveis na primeira interação.</li><li>O que o agente não entendia caía no tópico de fallback: um fluxo do Power Automate gravava a pergunta numa lista do SharePoint, e o usuário era orientado a abrir chamado ou procurar o setor.</li><li>Cada alteração seguia o ciclo baixar, editar o YAML, validar sem erros, enviar ao rascunho e publicar só com aviso, com cópia de segurança antes de cada edição.</li><li>Nos testes, o agente principal roubava o turno no meio dos fluxos interativos do agente conectado. Uma regra de continuidade nas instruções e a conexão configurada para não aceitar interrupção seguraram o fluxo.</li><li>O limite de fundo persistiu: o repasse entre agentes leva só texto, sem cartões nem fluxos. A saída foi levar o conteúdo institucional para dentro do Assistente de Hora Extra, onde cartões e fluxos rodam de forma nativa.</li></ol></section>
+<section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>11 de 11</strong> Casos do teste de aceite com o comportamento esperado <span class="metodo metodo-medido">medido</span><span class="detalhe">Onze perguntas de referência cobriram conhecimento institucional, cartão de ferramentas, encaminhamento a setor, recusa de dado pessoal sensível e pergunta fora do escopo; todas tiveram a resposta esperada.</span></li><li><strong>pelo menos 9 de 11</strong> Critério mínimo do teste de aceite <span class="metodo metodo-meta">meta</span><span class="detalhe">Número mínimo de casos com o comportamento esperado que a especificação exigia antes de publicar o agente.</span></li></ul><p class="qualitativo">Agente com base institucional, cartão de ferramentas, boas-vindas e registro de perguntas sem resposta, com 11 de 11 casos no teste de aceite. A lição ficou documentada com sintoma, causa e correção: fluxos interativos devem rodar de forma nativa no agente que o usuário acessa, e não atrás de um agente conectado. O conteúdo seguiu para o Assistente de Hora Extra.</p></section>
+<section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+<section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Agente</dt><dd><ul class="stack"><li>Copilot Studio</li><li>Orquestração generativa</li><li>Agentes conectados</li><li>YAML declarativo</li><li>Claude Sonnet 4.6</li></ul><p class="uso">Instruções, tópicos e conexões versionados em YAML; respostas generativas ancoradas na base e delegação a agentes de setor.</p></dd></div><div><dt>Interface</dt><dd><ul class="stack"><li>Microsoft Teams</li><li>Adaptive Cards</li></ul><p class="uso">Canal da conversa, com cartão de boas-vindas e cartão de ferramentas.</p></dd></div><div><dt>Automação e registro</dt><dd><ul class="stack"><li>Power Automate</li><li>SharePoint</li></ul><p class="uso">Fluxo que grava as perguntas não compreendidas numa lista, insumo para melhorar a base de conhecimento.</p></dd></div></dl></section>
+<section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Especificação, implementação e descontinuação em junho 2026 <span class="metodo metodo-estimado">estimado</span></p></section>
+<nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="apuracao-carregamento-fabril.html"><span>← Anterior · P-29</span>Apuração Mensal do Carregamento Fabril</a></nav>
+</div>
 </main>
 <footer class="rodape">
-  <div class="interno">
-    <p class="rodape-nome">Luiz Gustavo de Castro</p>
-    <p>Atualizado em <span class="mono">2026-10-13</span>. Cada métrica indica se é medida, estimada ou meta.</p>
-  </div>
+<div class="container">
+<p class="rodape-nome">Luiz Gustavo de Castro</p>
+<p>Atualizado em 2026-10-13. Cada métrica indica se é medida, estimada ou meta.</p>
+<p>Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p>
+</div>
 </footer>
 </body>
 </html>

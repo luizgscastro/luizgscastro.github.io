@@ -3,56 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Pasta-modelo de Projetos com IA — Luiz Gustavo de Castro</title>
 <meta name="description" content="Template que se configura automaticamente ao ser aberto num assistente de IA.">
-<meta name="theme-color" content="#141821">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Pasta-modelo de Projetos com IA">
 <meta property="og:description" content="Template que se configura automaticamente ao ser aberto num assistente de IA.">
 <meta property="og:url" content="https://luizgscastro.github.io/projetos/pasta-modelo-projetos.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="topo">
-  <div class="interno topo-interno">
-    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
-    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
-  </div>
+<div class="container topo-interno">
+<a class="marca" href="../index.html">Luiz Gustavo de Castro</a>
+<nav class="topo-nav" aria-label="Principal"><a href="../trabalhos.html">Trabalhos</a><a href="../index.html#o-que-faco">O que eu faço</a><a href="../index.html#trajetoria">Trajetória</a><a href="../index.html#contato">Contato</a></nav>
+<div class="topo-tema"><button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></div>
+</div>
 </header>
-<main id="conteudo">
-  <section class="case-hero" aria-labelledby="titulo-case">
-    <div class="faixa-grade" aria-hidden="true"></div>
-    <div class="esteira-brilho" aria-hidden="true"></div>
-    <div class="interno case-hero-interno">
-      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
-      <p class="case-codigo"><span class="codigo">P-12</span><span class="sobrelinha">Ferramentas de engenharia</span></p>
-      <h1 id="titulo-case">Pasta-modelo de Projetos com IA</h1>
-      <p class="subtitulo">Template que se configura automaticamente ao ser aberto num assistente de IA.</p>
-      <ul class="selos" aria-label="Resumo do projeto">
-        <li>Delp Engenharia</li><li>desde mai/2026</li>
-      </ul>
-    </div>
-  </section>
-  <div class="case">
-    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Novos projetos começavam sem estrutura consistente de documentação, regras de LGPD e ciclo de especificação.</p></section>
-    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Uma pasta-modelo que, copiada e aberta no Claude Code, entrevista o desenvolvedor e se configura sozinha para o projeto. Um hook de início de sessão, em PowerShell, lê o arquivo de estado do projeto: se a pasta não foi configurada, injeta no contexto o assistente de configuração, e uma regra no CLAUDE.md repete o gatilho caso o hook falhe. Numa única rodada de perguntas, o assistente registra nome, tipo, objetivo, dono, rigor do ciclo e se haverá dados pessoais ou confidenciais. Depois escreve o CLAUDE.md, o README do projeto, o contexto vivo e a estrutura de pastas do tipo escolhido, entre onze tipos (BI, ETL, IA, Microsoft 365, web e outros), cada um com uma forma de verificação obrigatória. A pasta traz documentação viva (estado atual, lições aprendidas, especificações, planos e decisões de arquitetura), modelos de documento, comandos para anexar arquivos com checagem de dados pessoais e para criar skills, e 14 skills de processo de engenharia do projeto open-source Superpowers, sob licença MIT. Dados operacionais ficam fora do controle de versão desde o primeiro dia.</p><figure class="ilustracao ilustracao-chat"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Configuração de um projeto novo</span></div><div class="janela-corpo"><ol class="chat"><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Esta pasta é um modelo sem configuração. Vou prepará-la para o seu projeto. Qual é o tipo: dados e BI, IA, Microsoft 365 ou software?</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Microsoft 365. É um agente para pedidos internos.</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>O projeto vai tratar dados pessoais ou confidenciais? E qual é o objetivo em uma frase?</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Sim, nomes de colaboradores. O objetivo é responder os pedidos mais rápido.</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Pronto: estrutura do tipo criada, dados fora do controle de versão e verificação por conversa em três caminhos. Próximo passo: escrever a especificação.</p></li></ol></div></div><figcaption>Na primeira abertura, o assistente percebe que a pasta é um modelo, faz uma rodada curta de perguntas e monta o projeto. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
-    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>O desenvolvedor copia a pasta-modelo, dá a ela o nome do projeto e a abre no Claude Code.</li><li>O hook de início de sessão, em PowerShell, lê o estado em JSON. Se a pasta não foi configurada, injeta a instrução de rodar o assistente de configuração; se já foi, entrega um resumo do projeto e do que ler antes de agir.</li><li>O assistente faz uma rodada única de perguntas: tipo do projeto, dados pessoais ou confidenciais, rigor do ciclo (formal ou leve), nome, objetivo em uma frase e dono.</li><li>Com as respostas, grava o estado, preenche a seção do projeto no CLAUDE.md, troca o README pelo do projeto, cria só as pastas do tipo escolhido e o contexto vivo e ajusta as extensões do VS Code à stack.</li><li>Cada tipo traz sua forma de verificação obrigatória, como suíte com cinco casos de referência para IA, roteiro de conversa em três caminhos para agentes e testes de unidade e de ponta a ponta para web.</li><li>Quando há dados pessoais, a pasta confirma que os dados operacionais estão fora do controle de versão e registra no README o que circula e por quê, com minimização: identificador interno no lugar de documento pessoal e iniciais no lugar de nomes.</li><li>Daí em diante, o projeto segue o ciclo especificar, planejar, revisar e implementar, com as skills de processo do Superpowers e os comandos para anexar arquivos e criar skills próprias.</li></ol></section>
-    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>4 ou mais</strong> Projetos iniciados a partir do modelo <span class="metodo metodo-medido">medido</span><span class="detalhe">Contagem de projetos cuja estrutura nasceu desta pasta-modelo, entre eles o transcritor local de áudio e a transferência de projetos com contexto.</span></li></ul><p class="qualitativo">Entregou um ponto de partida único para projetos com IA: depois de uma entrevista curta, a pasta ganha a estrutura do tipo, documentação viva, forma de verificação definida e regras de proteção de dados aplicadas desde o primeiro dia.</p></section>
-    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
-    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Assistente de IA</dt><dd><ul class="stack"><li>Claude Code</li><li>Hooks do Claude Code</li><li>Comandos de barra</li><li>Skills em Markdown</li></ul><p class="uso">O hook detecta a pasta não configurada, os comandos conduzem a configuração e o anexo de arquivos, e as skills guiam o processo de engenharia.</p></dd></div><div><dt>Automação</dt><dd><ul class="stack"><li>PowerShell 7</li><li>JSON</li></ul><p class="uso">O script do hook lê o estado do projeto em JSON e injeta a instrução certa no início de cada sessão.</p></dd></div><div><dt>Documentação viva</dt><dd><ul class="stack"><li>Markdown</li><li>Modelos de documento</li></ul><p class="uso">Estado atual, lições, especificações, planos e decisões de arquitetura, a partir de modelos que cada projeto copia e mantém.</p></dd></div><div><dt>Processo</dt><dd><ul class="stack"><li>Superpowers (MIT)</li><li>Ciclo SDD</li></ul><p class="uso">Skills de brainstorming, planos, TDD, depuração sistemática, revisão de código e verificação antes de concluir.</p></dd></div><div><dt>Ambiente</dt><dd><ul class="stack"><li>VS Code</li><li>Git</li></ul><p class="uso">Extensões recomendadas por stack e regras de versionamento que mantêm dados pessoais fora do repositório.</p></dd></div></dl></section>
-    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Versão 1.0.0 em uso interno desde mai/2026; horas não registradas <span class="metodo metodo-estimado">estimado</span></p></section>
-    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="painel-indicadores-obeya.html"><span>← Anterior · P-11</span>Painel de Indicadores para Obeya</a><a class="proximo" href="agente-ata-reuniao.html"><span>Próximo · P-13 →</span>Agente de Resumo e Ata de Reunião</a></nav>
-  </div>
+<main id="conteudo" tabindex="-1">
+<section class="case-topo" aria-labelledby="titulo-case">
+<div class="container">
+<p class="voltar"><a href="../trabalhos.html">← Todos os trabalhos</a></p>
+<p class="sobrelinha"><span class="case-codigo">P-12</span> · Ferramentas de engenharia</p>
+<h1 id="titulo-case">Pasta-modelo de Projetos com IA</h1>
+<p class="subtitulo">Template que se configura automaticamente ao ser aberto num assistente de IA.</p>
+<ul class="selos" aria-label="Resumo do projeto"><li>Delp Engenharia</li><li>desde mai/2026</li></ul>
+</div>
+</section>
+<div class="container case">
+
+<section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Novos projetos começavam sem estrutura consistente de documentação, regras de LGPD e ciclo de especificação.</p></section>
+<section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Uma pasta-modelo que, copiada e aberta no Claude Code, entrevista o desenvolvedor e se configura sozinha para o projeto. Um hook de início de sessão, em PowerShell, lê o arquivo de estado do projeto: se a pasta não foi configurada, injeta no contexto o assistente de configuração, e uma regra no CLAUDE.md repete o gatilho caso o hook falhe. Numa única rodada de perguntas, o assistente registra nome, tipo, objetivo, dono, rigor do ciclo e se haverá dados pessoais ou confidenciais. Depois escreve o CLAUDE.md, o README do projeto, o contexto vivo e a estrutura de pastas do tipo escolhido, entre onze tipos (BI, ETL, IA, Microsoft 365, web e outros), cada um com uma forma de verificação obrigatória. A pasta traz documentação viva (estado atual, lições aprendidas, especificações, planos e decisões de arquitetura), modelos de documento, comandos para anexar arquivos com checagem de dados pessoais e para criar skills, e 14 skills de processo de engenharia do projeto open-source Superpowers, sob licença MIT. Dados operacionais ficam fora do controle de versão desde o primeiro dia.</p><figure class="ilustracao ilustracao-chat"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Configuração de um projeto novo</span></div><div class="janela-corpo"><ol class="chat"><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Esta pasta é um modelo sem configuração. Vou prepará-la para o seu projeto. Qual é o tipo: dados e BI, IA, Microsoft 365 ou software?</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Microsoft 365. É um agente para pedidos internos.</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>O projeto vai tratar dados pessoais ou confidenciais? E qual é o objetivo em uma frase?</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Sim, nomes de colaboradores. O objetivo é responder os pedidos mais rápido.</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Pronto: estrutura do tipo criada, dados fora do controle de versão e verificação por conversa em três caminhos. Próximo passo: escrever a especificação.</p></li></ol></div></div><figcaption>Na primeira abertura, o assistente percebe que a pasta é um modelo, faz uma rodada curta de perguntas e monta o projeto. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+<section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>O desenvolvedor copia a pasta-modelo, dá a ela o nome do projeto e a abre no Claude Code.</li><li>O hook de início de sessão, em PowerShell, lê o estado em JSON. Se a pasta não foi configurada, injeta a instrução de rodar o assistente de configuração; se já foi, entrega um resumo do projeto e do que ler antes de agir.</li><li>O assistente faz uma rodada única de perguntas: tipo do projeto, dados pessoais ou confidenciais, rigor do ciclo (formal ou leve), nome, objetivo em uma frase e dono.</li><li>Com as respostas, grava o estado, preenche a seção do projeto no CLAUDE.md, troca o README pelo do projeto, cria só as pastas do tipo escolhido e o contexto vivo e ajusta as extensões do VS Code à stack.</li><li>Cada tipo traz sua forma de verificação obrigatória, como suíte com cinco casos de referência para IA, roteiro de conversa em três caminhos para agentes e testes de unidade e de ponta a ponta para web.</li><li>Quando há dados pessoais, a pasta confirma que os dados operacionais estão fora do controle de versão e registra no README o que circula e por quê, com minimização: identificador interno no lugar de documento pessoal e iniciais no lugar de nomes.</li><li>Daí em diante, o projeto segue o ciclo especificar, planejar, revisar e implementar, com as skills de processo do Superpowers e os comandos para anexar arquivos e criar skills próprias.</li></ol></section>
+<section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>4 ou mais</strong> Projetos iniciados a partir do modelo <span class="metodo metodo-medido">medido</span><span class="detalhe">Contagem de projetos cuja estrutura nasceu desta pasta-modelo, entre eles o transcritor local de áudio e a transferência de projetos com contexto.</span></li></ul><p class="qualitativo">Entregou um ponto de partida único para projetos com IA: depois de uma entrevista curta, a pasta ganha a estrutura do tipo, documentação viva, forma de verificação definida e regras de proteção de dados aplicadas desde o primeiro dia.</p></section>
+<section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+<section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Assistente de IA</dt><dd><ul class="stack"><li>Claude Code</li><li>Hooks do Claude Code</li><li>Comandos de barra</li><li>Skills em Markdown</li></ul><p class="uso">O hook detecta a pasta não configurada, os comandos conduzem a configuração e o anexo de arquivos, e as skills guiam o processo de engenharia.</p></dd></div><div><dt>Automação</dt><dd><ul class="stack"><li>PowerShell 7</li><li>JSON</li></ul><p class="uso">O script do hook lê o estado do projeto em JSON e injeta a instrução certa no início de cada sessão.</p></dd></div><div><dt>Documentação viva</dt><dd><ul class="stack"><li>Markdown</li><li>Modelos de documento</li></ul><p class="uso">Estado atual, lições, especificações, planos e decisões de arquitetura, a partir de modelos que cada projeto copia e mantém.</p></dd></div><div><dt>Processo</dt><dd><ul class="stack"><li>Superpowers (MIT)</li><li>Ciclo SDD</li></ul><p class="uso">Skills de brainstorming, planos, TDD, depuração sistemática, revisão de código e verificação antes de concluir.</p></dd></div><div><dt>Ambiente</dt><dd><ul class="stack"><li>VS Code</li><li>Git</li></ul><p class="uso">Extensões recomendadas por stack e regras de versionamento que mantêm dados pessoais fora do repositório.</p></dd></div></dl></section>
+<section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Versão 1.0.0 em uso interno desde mai/2026; horas não registradas <span class="metodo metodo-estimado">estimado</span></p></section>
+<nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="painel-indicadores-obeya.html"><span>← Anterior · P-11</span>Painel de Indicadores para Obeya</a><a class="proximo" href="agente-ata-reuniao.html"><span>Próximo · P-13 →</span>Agente de Resumo e Ata de Reunião</a></nav>
+</div>
 </main>
 <footer class="rodape">
-  <div class="interno">
-    <p class="rodape-nome">Luiz Gustavo de Castro</p>
-    <p>Atualizado em <span class="mono">2026-10-13</span>. Cada métrica indica se é medida, estimada ou meta.</p>
-  </div>
+<div class="container">
+<p class="rodape-nome">Luiz Gustavo de Castro</p>
+<p>Atualizado em 2026-10-13. Cada métrica indica se é medida, estimada ou meta.</p>
+<p>Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p>
+</div>
 </footer>
 </body>
 </html>

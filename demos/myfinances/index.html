@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Demonstração · MyFinances — finanças pessoais e da família — Luiz Gustavo de Castro</title>
+<meta name="description" content="Lance gastos fictícios por conversa e confirme: limite do cartão, fatura do ciclo, orçamento por categoria e cobrança de terceiro se atualizam na hora.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script src="../../assets/tema.js"></script>
+<link rel="stylesheet" href="../../assets/demo.css">
+</head>
+<body>
+<a class="pular" href="#demo">Pular para a demonstração</a>
+
+<header class="faixa-demo secao-escura">
+<div class="faixa-interna">
+<p class="faixa-texto"><strong>Demonstração com dados fictícios.</strong> Simula o funcionamento; não é o sistema real. Nada do que você digita sai do navegador.</p>
+<nav class="faixa-nav" aria-label="Demonstração"><a href="../../projetos/myfinances.html">Voltar ao case</a>
+<button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></nav>
+</div>
+</header>
+<main id="demo" class="demo" tabindex="-1">
+<h1>Gasto lançado por conversa, painel atualizado</h1>
+<p class="demo-desc">Lance gastos fictícios por conversa e confirme: limite do cartão, fatura do ciclo, orçamento por categoria e cobrança de terceiro se atualizam na hora.</p>
+<details class="demo-roteiro"><summary>Roteiro sugerido</summary><ol class="roteiro"><li>Diga que gastou 50 no mercado e leia a proposta de lançamento.</li><li>Confirme: limite, fatura de dezembro e categoria mudam no painel.</li><li>Lance uma TV em 4x: só a primeira parcela entra no mês, as outras ficam previstas.</li><li>Registre o uso do cartão por outra pessoa e veja a cobrança do mês se montar.</li><li>Lance um café abaixo do limite de confirmação: ele é gravado direto.</li></ol></details>
+<noscript><div class="demo-sem-js"><p>Esta demonstração precisa de JavaScript. Abaixo, a ilustração estática do case.</p><figure class="ilustracao ilustracao-chat"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Lançamento por conversa</span></div><div class="janela-corpo"><ol class="chat"><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Gastei 50 no mercado no cartão</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Lanço 50,00 em Alimentação no cartão principal, fatura de janeiro. Confirma?</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Confirma</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Pronto. Restam 1.250,00 do orçamento de Alimentação neste mês.</p></li></ol></div></div><figcaption>Um gasto lançado por mensagem, com confirmação antes de gravar. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></div></noscript>
+<!-- conteudo:inicio -->
+<div class="demo-grade">
+  <section aria-labelledby="t-conversa">
+    <h2 id="t-conversa" class="sr">Conversa com o assistente do lar</h2>
+    <div class="telefone">
+      <div class="telefone-topo"><span class="telefone-avatar" aria-hidden="true">MF</span><span>Assistente do lar</span></div>
+      <div id="conversa"></div>
+    </div>
+  </section>
+  <div class="coluna-lateral">
+    <section class="cartao" aria-labelledby="t-painel" id="secao-painel" tabindex="-1">
+      <h2 id="t-painel">Dezembro no Lar A</h2>
+      <p class="nota-cartao">Valores fictícios. Todo valor é guardado como inteiro em centavos; a vírgula só aparece na tela.</p>
+      <div id="kpis" aria-live="polite"></div>
+      <div id="categorias"></div>
+    </section>
+    <section class="cartao" aria-labelledby="t-bastidores">
+      <h2 id="t-bastidores">Trilha de auditoria</h2>
+      <p class="bastidores-vazio">Cada ferramenta que o assistente chama e cada gravação deixam uma linha aqui. Ele só age por essas ferramentas, as mesmas da tela.</p>
+      <ul id="bastidores" class="bastidores-lista"></ul>
+    </section>
+  </div>
+</div>
+<section class="cartao" aria-labelledby="t-faturas">
+  <h2 id="t-faturas">Faturas do Cartão A</h2>
+  <p class="nota-cartao" id="ciclo"></p>
+  <div id="faturas"></div>
+</section>
+<section class="cartao" aria-labelledby="t-cobranca">
+  <h2 id="t-cobranca">Cobrança de dezembro · Pessoa B</h2>
+  <p class="nota-cartao">Quem usa o cartão de outra pessoa vira débito de terceiro. A cobrança do mês sai pronta, com o extrato, e a pessoa responde por uma página própria, sem precisar de conta no app.</p>
+  <div id="cobranca"></div>
+  <p class="nota-cartao" id="mensagem-cobranca" aria-live="polite"></p>
+</section>
+<!-- conteudo:fim -->
+</main>
+<footer class="rodape-demo"><p>Luiz Gustavo de Castro · Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p></footer>
+<script src="dados.js"></script>
+<script src="../../assets/demo-base.js"></script>
+<script src="../../assets/demo-chat.js"></script>
+<script src="../../assets/demo-painel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+

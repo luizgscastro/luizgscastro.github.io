@@ -3,56 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Site para Academia — Luiz Gustavo de Castro</title>
 <meta name="description" content="Site de 3 telas para academia 24 horas com duas unidades: leva o visitante ao WhatsApp da unidade certa, com assistente de IA e cena 3D.">
-<meta name="theme-color" content="#141821">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Site para Academia">
 <meta property="og:description" content="Site de 3 telas para academia 24 horas com duas unidades: leva o visitante ao WhatsApp da unidade certa, com assistente de IA e cena 3D.">
 <meta property="og:url" content="https://luizgscastro.github.io/projetos/site-academia.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="topo">
-  <div class="interno topo-interno">
-    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
-    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
-  </div>
+<div class="container topo-interno">
+<a class="marca" href="../index.html">Luiz Gustavo de Castro</a>
+<nav class="topo-nav" aria-label="Principal"><a href="../trabalhos.html">Trabalhos</a><a href="../index.html#o-que-faco">O que eu faço</a><a href="../index.html#trajetoria">Trajetória</a><a href="../index.html#contato">Contato</a></nav>
+<div class="topo-tema"><button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></div>
+</div>
 </header>
-<main id="conteudo">
-  <section class="case-hero" aria-labelledby="titulo-case">
-    <div class="faixa-grade" aria-hidden="true"></div>
-    <div class="esteira-brilho" aria-hidden="true"></div>
-    <div class="interno case-hero-interno">
-      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
-      <p class="case-codigo"><span class="codigo">P-27</span><span class="sobrelinha">Aplicações</span></p>
-      <h1 id="titulo-case">Site para Academia</h1>
-      <p class="subtitulo">Site de 3 telas para academia 24 horas com duas unidades: leva o visitante ao WhatsApp da unidade certa, com assistente de IA e cena 3D.</p>
-      <ul class="selos" aria-label="Resumo do projeto">
-        <li>Projeto pessoal</li><li>desde set/2026</li>
-      </ul>
-    </div>
-  </section>
-  <div class="case">
-    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Academia de musculação com duas unidades e funcionamento 24 horas precisava de presença web que transformasse visita em conversa no WhatsApp, acolhendo também quem nunca treinou, sem preço, depoimento ou promessa de resultado inventados.</p></section>
-    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Site institucional de três telas, aprovado pelo cliente na quarta versão, feito para o celular e para converter visita em conversa com a unidade escolhida. No computador, o topo traz um avatar 3D estilizado num ambiente de academia, que o visitante gira com o mouse; ele só carrega depois da abertura, fora do pacote inicial. Todo contato passa por um único módulo, que exige a unidade e monta a mensagem pronta; nenhum componente conhece o endereço do WhatsApp. Uma assistente de IA, no servidor e com limite de uso, responde só com os fatos aprovados pelo cliente e passa a conversa para o WhatsApp. O site é gerado como HTML estático e funciona inteiro sem JavaScript.</p><figure class="ilustracao ilustracao-chat"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Assistente do site respondendo um visitante</span></div><div class="janela-corpo"><ol class="chat"><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Nunca treinei. Vocês abrem de madrugada?</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Abrimos 24 horas, todos os dias, nas duas unidades, e quem está começando é bem-vindo.</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Qual unidade fica mais perto do centro?</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Posso te passar para a unidade escolhida no WhatsApp, já com a sua dúvida na mensagem. Qual delas prefere?</p></li></ol></div></div><figcaption>Conversa fictícia; a assistente só usa fatos aprovados pela academia. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
-    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>No celular, título e chamada para o WhatsApp aparecem logo; o HTML estático já traz todo o conteúdo e todos os links de contato, mesmo sem JavaScript.</li><li>No computador, a partir de 1200 px e sem movimento reduzido, o topo carrega sob demanda um avatar 3D estilizado num ambiente de academia, com troca de exercício e rotação pelo mouse.</li><li>Com movimento reduzido ou em tela menor, a cena 3D não carrega: entra um vídeo mudo de fundo, com botão para ligar o som, e o mesmo texto.</li><li>Todo botão de contato chama o módulo único, que exige a unidade e devolve o link com a mensagem pronta, incluindo o plano de interesse. Uma checagem no código impede endereço de WhatsApp fixo em componente.</li><li>A assistente de IA roda numa rota do servidor, com limite por IP e instruções que restringem a resposta aos fatos aprovados; sem a chave configurada, só o botão de continuar no WhatsApp aparece.</li><li>Cada unidade tem dados estruturados de negócio local para busca, e o evento de intenção de contato só vai para o analytics com consentimento e sem dado pessoal.</li><li>O build mede o JavaScript de cada página e falha se passar do orçamento; cores, fontes e espaços vivem só em tokens de tema, com contraste medido em cada par.</li></ol></section>
-    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>≤ 170 KB gzip</strong> Orçamento de JavaScript por página <span class="metodo metodo-meta">meta</span><span class="detalhe">Limite conferido no build; a cena 3D fica fora do pacote inicial e só carrega quando o topo está visível.</span></li><li><strong>≥ 90</strong> Nota Lighthouse no celular (desempenho, acessibilidade, boas práticas e SEO) <span class="metodo metodo-meta">meta</span><span class="detalhe">Meta definida na especificação para as quatro categorias do Lighthouse, medidas em celular com rede móvel lenta emulada.</span></li><li><strong>WCAG 2.2 AA</strong> Conformidade de acessibilidade <span class="metodo metodo-meta">meta</span><span class="detalhe">Nível exigido para o site: contraste AA nos tokens, navegação por teclado com foco visível e alvos de toque adequados no celular.</span></li></ul><p class="qualitativo">A quarta versão foi aprovada pelo cliente para hospedagem, com as três telas, a cena 3D, o vídeo de fundo, o módulo único de contato por unidade e a assistente restrita aos fatos aprovados. As regras do cliente viraram requisito: sem preço, sem pessoa gerada por IA posando como aluno ou equipe e sem som automático.</p></section>
-    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
-    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Interface</dt><dd><ul class="stack"><li>Next.js 16.3.5</li><li>React 19.2.8</li><li>TypeScript 5 (strict)</li><li>Tailwind CSS 4</li></ul><p class="uso">Site gerado como HTML estático, com tokens de tema e motor mínimo de rolagem, sem banco nem login.</p></dd></div><div><dt>Cena 3D</dt><dd><ul class="stack"><li>three.js</li></ul><p class="uso">Avatar estilizado e ambiente de academia, carregados sob demanda, só em tela grande e sem movimento reduzido.</p></dd></div><div><dt>Contato e assistente</dt><dd><ul class="stack"><li>Módulo de contato próprio</li><li>Claude (API)</li></ul><p class="uso">Link do WhatsApp por unidade com mensagem pronta; assistente no servidor, com limite de uso e restrita aos fatos aprovados.</p></dd></div><div><dt>Busca e qualidade</dt><dd><ul class="stack"><li>JSON-LD</li><li>ESLint 9</li><li>Puppeteer</li><li>sharp</li></ul><p class="uso">Dados estruturados por unidade, lint e tipos, capturas automáticas em três larguras e preparo das mídias.</p></dd></div></dl></section>
-    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Cerca de 2 semanas, de set/2026 a out/2026, em quatro versões revisadas com o cliente <span class="metodo metodo-estimado">estimado</span></p></section>
-    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="site-institucional-inovacao.html"><span>← Anterior · P-26</span>Site Institucional do Núcleo de Inovação</a><a class="proximo" href="apuracao-carregamento-fabril.html"><span>Próximo · P-28 →</span>Apuração Mensal do Carregamento Fabril</a></nav>
-  </div>
+<main id="conteudo" tabindex="-1">
+<section class="case-topo" aria-labelledby="titulo-case">
+<div class="container">
+<p class="voltar"><a href="../trabalhos.html">← Todos os trabalhos</a></p>
+<p class="sobrelinha"><span class="case-codigo">P-28</span> · Aplicações</p>
+<h1 id="titulo-case">Site para Academia</h1>
+<p class="subtitulo">Site de 3 telas para academia 24 horas com duas unidades: leva o visitante ao WhatsApp da unidade certa, com assistente de IA e cena 3D.</p>
+<ul class="selos" aria-label="Resumo do projeto"><li>Projeto pessoal</li><li>desde set/2026</li></ul>
+</div>
+</section>
+<div class="container case">
+
+<section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Academia de musculação com duas unidades e funcionamento 24 horas precisava de presença web que transformasse visita em conversa no WhatsApp, acolhendo também quem nunca treinou, sem preço, depoimento ou promessa de resultado inventados.</p></section>
+<section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Site institucional de três telas, aprovado pelo cliente na quarta versão, feito para o celular e para converter visita em conversa com a unidade escolhida. No computador, o topo traz um avatar 3D estilizado num ambiente de academia, que o visitante gira com o mouse; ele só carrega depois da abertura, fora do pacote inicial. Todo contato passa por um único módulo, que exige a unidade e monta a mensagem pronta; nenhum componente conhece o endereço do WhatsApp. Uma assistente de IA, no servidor e com limite de uso, responde só com os fatos aprovados pelo cliente e passa a conversa para o WhatsApp. O site é gerado como HTML estático e funciona inteiro sem JavaScript.</p><figure class="ilustracao ilustracao-chat"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Assistente do site respondendo um visitante</span></div><div class="janela-corpo"><ol class="chat"><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Nunca treinei. Vocês abrem de madrugada?</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Abrimos 24 horas, todos os dias, nas duas unidades, e quem está começando é bem-vindo.</p></li><li class="msg msg-usuario"><span class="msg-autor">Pessoa</span><p>Qual unidade fica mais perto do centro?</p></li><li class="msg msg-agente"><span class="msg-autor">Assistente</span><p>Posso te passar para a unidade escolhida no WhatsApp, já com a sua dúvida na mensagem. Qual delas prefere?</p></li></ol></div></div><figcaption>Conversa fictícia; a assistente só usa fatos aprovados pela academia. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+<section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>No celular, título e chamada para o WhatsApp aparecem logo; o HTML estático já traz todo o conteúdo e todos os links de contato, mesmo sem JavaScript.</li><li>No computador, a partir de 1200 px e sem movimento reduzido, o topo carrega sob demanda um avatar 3D estilizado num ambiente de academia, com troca de exercício e rotação pelo mouse.</li><li>Com movimento reduzido ou em tela menor, a cena 3D não carrega: entra um vídeo mudo de fundo, com botão para ligar o som, e o mesmo texto.</li><li>Todo botão de contato chama o módulo único, que exige a unidade e devolve o link com a mensagem pronta, incluindo o plano de interesse. Uma checagem no código impede endereço de WhatsApp fixo em componente.</li><li>A assistente de IA roda numa rota do servidor, com limite por IP e instruções que restringem a resposta aos fatos aprovados; sem a chave configurada, só o botão de continuar no WhatsApp aparece.</li><li>Cada unidade tem dados estruturados de negócio local para busca, e o evento de intenção de contato só vai para o analytics com consentimento e sem dado pessoal.</li><li>O build mede o JavaScript de cada página e falha se passar do orçamento; cores, fontes e espaços vivem só em tokens de tema, com contraste medido em cada par.</li></ol></section>
+<section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>≤ 170 KB gzip</strong> Orçamento de JavaScript por página <span class="metodo metodo-meta">meta</span><span class="detalhe">Limite conferido no build; a cena 3D fica fora do pacote inicial e só carrega quando o topo está visível.</span></li><li><strong>≥ 90</strong> Nota Lighthouse no celular (desempenho, acessibilidade, boas práticas e SEO) <span class="metodo metodo-meta">meta</span><span class="detalhe">Meta definida na especificação para as quatro categorias do Lighthouse, medidas em celular com rede móvel lenta emulada.</span></li><li><strong>WCAG 2.2 AA</strong> Conformidade de acessibilidade <span class="metodo metodo-meta">meta</span><span class="detalhe">Nível exigido para o site: contraste AA nos tokens, navegação por teclado com foco visível e alvos de toque adequados no celular.</span></li></ul><p class="qualitativo">A quarta versão foi aprovada pelo cliente para hospedagem, com as três telas, a cena 3D, o vídeo de fundo, o módulo único de contato por unidade e a assistente restrita aos fatos aprovados. As regras do cliente viraram requisito: sem preço, sem pessoa gerada por IA posando como aluno ou equipe e sem som automático.</p></section>
+<section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+<section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Interface</dt><dd><ul class="stack"><li>Next.js 16.3.5</li><li>React 19.2.8</li><li>TypeScript 5 (strict)</li><li>Tailwind CSS 4</li></ul><p class="uso">Site gerado como HTML estático, com tokens de tema e motor mínimo de rolagem, sem banco nem login.</p></dd></div><div><dt>Cena 3D</dt><dd><ul class="stack"><li>three.js</li></ul><p class="uso">Avatar estilizado e ambiente de academia, carregados sob demanda, só em tela grande e sem movimento reduzido.</p></dd></div><div><dt>Contato e assistente</dt><dd><ul class="stack"><li>Módulo de contato próprio</li><li>Claude (API)</li></ul><p class="uso">Link do WhatsApp por unidade com mensagem pronta; assistente no servidor, com limite de uso e restrita aos fatos aprovados.</p></dd></div><div><dt>Busca e qualidade</dt><dd><ul class="stack"><li>JSON-LD</li><li>ESLint 9</li><li>Puppeteer</li><li>sharp</li></ul><p class="uso">Dados estruturados por unidade, lint e tipos, capturas automáticas em três larguras e preparo das mídias.</p></dd></div></dl></section>
+<section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>Cerca de 2 semanas, de set/2026 a out/2026, em quatro versões revisadas com o cliente <span class="metodo metodo-estimado">estimado</span></p></section>
+<nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="site-institucional-inovacao.html"><span>← Anterior · P-27</span>Site Institucional do Núcleo de Inovação</a><a class="proximo" href="apuracao-carregamento-fabril.html"><span>Próximo · P-29 →</span>Apuração Mensal do Carregamento Fabril</a></nav>
+</div>
 </main>
 <footer class="rodape">
-  <div class="interno">
-    <p class="rodape-nome">Luiz Gustavo de Castro</p>
-    <p>Atualizado em <span class="mono">2026-10-13</span>. Cada métrica indica se é medida, estimada ou meta.</p>
-  </div>
+<div class="container">
+<p class="rodape-nome">Luiz Gustavo de Castro</p>
+<p>Atualizado em 2026-10-13. Cada métrica indica se é medida, estimada ou meta.</p>
+<p>Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p>
+</div>
 </footer>
 </body>
 </html>

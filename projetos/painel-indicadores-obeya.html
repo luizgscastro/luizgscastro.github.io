@@ -3,56 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Painel de Indicadores para Obeya — Luiz Gustavo de Castro</title>
 <meta name="description" content="Painel HTML que exibe mensalmente o que a equipe programou, entregou, entregou no prazo e reprogramou.">
-<meta name="theme-color" content="#141821">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Painel de Indicadores para Obeya">
 <meta property="og:description" content="Painel HTML que exibe mensalmente o que a equipe programou, entregou, entregou no prazo e reprogramou.">
 <meta property="og:url" content="https://luizgscastro.github.io/projetos/painel-indicadores-obeya.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="topo">
-  <div class="interno topo-interno">
-    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
-    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
-  </div>
+<div class="container topo-interno">
+<a class="marca" href="../index.html">Luiz Gustavo de Castro</a>
+<nav class="topo-nav" aria-label="Principal"><a href="../trabalhos.html">Trabalhos</a><a href="../index.html#o-que-faco">O que eu faço</a><a href="../index.html#trajetoria">Trajetória</a><a href="../index.html#contato">Contato</a></nav>
+<div class="topo-tema"><button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></div>
+</div>
 </header>
-<main id="conteudo">
-  <section class="case-hero" aria-labelledby="titulo-case">
-    <div class="faixa-grade" aria-hidden="true"></div>
-    <div class="esteira-brilho" aria-hidden="true"></div>
-    <div class="interno case-hero-interno">
-      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
-      <p class="case-codigo"><span class="codigo">P-11</span><span class="sobrelinha">Dados e BI</span></p>
-      <h1 id="titulo-case">Painel de Indicadores para Obeya</h1>
-      <p class="subtitulo">Painel HTML que exibe mensalmente o que a equipe programou, entregou, entregou no prazo e reprogramou.</p>
-      <ul class="selos" aria-label="Resumo do projeto">
-        <li>Delp Engenharia</li><li>set/2026 – set/2026</li>
-      </ul>
-    </div>
-  </section>
-  <div class="case">
-    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Reunião de gestão de portfólio precisava visão atualizada sobre planejado, entregue, entregue no prazo e reprogramado, com alocação de horas.</p></section>
-    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Um painel HTML de arquivo único que mostra, para o mês escolhido, quanto a equipe programou, quanto entregou, quanto entregou na data, o que foi reprogramado, o que vence até o fim do mês e para onde foi o tempo. Os dados vêm da ferramenta de gestão de projetos num pacote datado, com nomes de pessoas reduzidos a iniciais. Um script em Python grava esse retrato dentro do próprio HTML, que abre sem servidor e sem biblioteca externa. Todos os indicadores olham o mesmo conjunto, as tarefas com data limite na janela do mês, e por isso a soma das situações sempre fecha com o total. A tela traz filtros por mês, frente e projeto, cartões dos projetos vencidos com diagnóstico, decisão, responsável e data, um portfólio com farol por projeto, as horas por frente e por projeto e um quadro pronto para captura, com roteiro de fala gerado dos números. Um verificador em Python recalcula tudo sobre os mesmos dados, e o resultado precisa bater com a tela.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Da base do PMO à decisão na reunião</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Retrato do mês</strong><span>Tarefas, prazos e horas reunidos num pacote datado.</span></li><li><strong>Indicadores do mês</strong><span>Programadas, concluídas, concluídas na data e reprogramadas.</span></li><li><strong>Soma que fecha</strong><span>Todas as situações batem com o total programado.</span></li><li><strong>Cartões de atraso</strong><span>Diagnóstico, decisão, responsável e data, na própria reunião.</span></li><li><strong>Conferência</strong><span>Um verificador recalcula os números sobre os mesmos dados.</span></li><li><strong>Ata</strong><span>Gerada a partir do que foi decidido.</span></li></ol></div></div><figcaption>Caminho de um mês fictício, do retrato dos dados à ata. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
-    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>Antes da reunião, um pacote JSON datado reúne as tarefas com prazo, o histórico de alterações e os lançamentos de horas da ferramenta de gestão de projetos.</li><li>Um script em Python grava o pacote dentro do HTML, entre marcadores, e o painel abre com os dados do dia, sem servidor. Uma caixa na própria tela aceita JSON colado para uma atualização rápida.</li><li>O painel monta a janela do mês e aplica a mesma regra a todos os indicadores: programadas, concluídas, concluídas na data, vencidas em aberto, a vencer e reprogramadas. A soma das situações fecha com o total programado.</li><li>Conclusão e pontualidade são dois números separados: quanto do prometido saiu e, do que saiu, quanto saiu na data. As reprogramações vêm do histórico de alterações de prazo.</li><li>Cada projeto vencido vira um cartão com diagnóstico, decisão, responsável e data, preenchido na própria reunião, e a ata sai gerada do que foi decidido.</li><li>As horas aparecem por frente, por tipo de projeto e por projeto, no mês e no acumulado. Um quadro pronto para captura leva os números à apresentação, e um modo de apresentação percorre cinco telas.</li><li>Um verificador em Python recalcula os indicadores sobre o mesmo arquivo, e a tela mostra a cobertura dos dados: quantas tarefas ficaram fora da conta por falta de data.</li></ol></section>
-    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><p class="qualitativo">Entregou à reunião mensal de gestão de portfólio uma tela única com o compromisso do mês, o que saiu, o que saiu na data e o que foi reprogramado, e transformou cada atraso em decisão com responsável e data. A primeira versão ficou pronta para a reunião do mesmo dia, e a terceira chegou depois de seis iterações em três dias.</p></section>
-    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
-    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Painel</dt><dd><ul class="stack"><li>HTML5</li><li>CSS</li><li>JavaScript</li><li>Barlow (Google Fonts)</li></ul><p class="uso">Arquivo único, sem biblioteca externa, com filtros, cartões de decisão, farol do portfólio, gráficos em HTML e modo de apresentação.</p></dd></div><div><dt>Dados</dt><dd><ul class="stack"><li>JavaScript</li><li>JSON</li></ul><p class="uso">Pacote datado com tarefas, prazos, histórico e horas, com nomes de pessoas reduzidos a iniciais.</p></dd></div><div><dt>Qualidade</dt><dd><ul class="stack"><li>Python (biblioteca padrão)</li></ul><p class="uso">Grava o retrato dentro do HTML e recalcula todos os indicadores de forma independente para conferir a tela.</p></dd></div></dl></section>
-    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>v1 feita para apresentar no mesmo dia; v3 em produção com 6 iterações em 3 dias <span class="metodo metodo-estimado">estimado</span></p></section>
-    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="painel-reuniao-projetos-pcp.html"><span>← Anterior · P-10</span>Painel da Reunião de Projetos do PCP</a><a class="proximo" href="pasta-modelo-projetos.html"><span>Próximo · P-12 →</span>Pasta-modelo de Projetos com IA</a></nav>
-  </div>
+<main id="conteudo" tabindex="-1">
+<section class="case-topo" aria-labelledby="titulo-case">
+<div class="container">
+<p class="voltar"><a href="../trabalhos.html">← Todos os trabalhos</a></p>
+<p class="sobrelinha"><span class="case-codigo">P-11</span> · Dados e BI</p>
+<h1 id="titulo-case">Painel de Indicadores para Obeya</h1>
+<p class="subtitulo">Painel HTML que exibe mensalmente o que a equipe programou, entregou, entregou no prazo e reprogramou.</p>
+<ul class="selos" aria-label="Resumo do projeto"><li>Delp Engenharia</li><li>set/2026 – set/2026</li></ul>
+</div>
+</section>
+<div class="container case">
+
+<section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>Reunião de gestão de portfólio precisava visão atualizada sobre planejado, entregue, entregue no prazo e reprogramado, com alocação de horas.</p></section>
+<section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Um painel HTML de arquivo único que mostra, para o mês escolhido, quanto a equipe programou, quanto entregou, quanto entregou na data, o que foi reprogramado, o que vence até o fim do mês e para onde foi o tempo. Os dados vêm da ferramenta de gestão de projetos num pacote datado, com nomes de pessoas reduzidos a iniciais. Um script em Python grava esse retrato dentro do próprio HTML, que abre sem servidor e sem biblioteca externa. Todos os indicadores olham o mesmo conjunto, as tarefas com data limite na janela do mês, e por isso a soma das situações sempre fecha com o total. A tela traz filtros por mês, frente e projeto, cartões dos projetos vencidos com diagnóstico, decisão, responsável e data, um portfólio com farol por projeto, as horas por frente e por projeto e um quadro pronto para captura, com roteiro de fala gerado dos números. Um verificador em Python recalcula tudo sobre os mesmos dados, e o resultado precisa bater com a tela.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Da base do PMO à decisão na reunião</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Retrato do mês</strong><span>Tarefas, prazos e horas reunidos num pacote datado.</span></li><li><strong>Indicadores do mês</strong><span>Programadas, concluídas, concluídas na data e reprogramadas.</span></li><li><strong>Soma que fecha</strong><span>Todas as situações batem com o total programado.</span></li><li><strong>Cartões de atraso</strong><span>Diagnóstico, decisão, responsável e data, na própria reunião.</span></li><li><strong>Conferência</strong><span>Um verificador recalcula os números sobre os mesmos dados.</span></li><li><strong>Ata</strong><span>Gerada a partir do que foi decidido.</span></li></ol></div></div><figcaption>Caminho de um mês fictício, do retrato dos dados à ata. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+<section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>Antes da reunião, um pacote JSON datado reúne as tarefas com prazo, o histórico de alterações e os lançamentos de horas da ferramenta de gestão de projetos.</li><li>Um script em Python grava o pacote dentro do HTML, entre marcadores, e o painel abre com os dados do dia, sem servidor. Uma caixa na própria tela aceita JSON colado para uma atualização rápida.</li><li>O painel monta a janela do mês e aplica a mesma regra a todos os indicadores: programadas, concluídas, concluídas na data, vencidas em aberto, a vencer e reprogramadas. A soma das situações fecha com o total programado.</li><li>Conclusão e pontualidade são dois números separados: quanto do prometido saiu e, do que saiu, quanto saiu na data. As reprogramações vêm do histórico de alterações de prazo.</li><li>Cada projeto vencido vira um cartão com diagnóstico, decisão, responsável e data, preenchido na própria reunião, e a ata sai gerada do que foi decidido.</li><li>As horas aparecem por frente, por tipo de projeto e por projeto, no mês e no acumulado. Um quadro pronto para captura leva os números à apresentação, e um modo de apresentação percorre cinco telas.</li><li>Um verificador em Python recalcula os indicadores sobre o mesmo arquivo, e a tela mostra a cobertura dos dados: quantas tarefas ficaram fora da conta por falta de data.</li></ol></section>
+<section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><p class="qualitativo">Entregou à reunião mensal de gestão de portfólio uma tela única com o compromisso do mês, o que saiu, o que saiu na data e o que foi reprogramado, e transformou cada atraso em decisão com responsável e data. A primeira versão ficou pronta para a reunião do mesmo dia, e a terceira chegou depois de seis iterações em três dias.</p></section>
+<section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+<section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Painel</dt><dd><ul class="stack"><li>HTML5</li><li>CSS</li><li>JavaScript</li><li>Barlow (Google Fonts)</li></ul><p class="uso">Arquivo único, sem biblioteca externa, com filtros, cartões de decisão, farol do portfólio, gráficos em HTML e modo de apresentação.</p></dd></div><div><dt>Dados</dt><dd><ul class="stack"><li>JavaScript</li><li>JSON</li></ul><p class="uso">Pacote datado com tarefas, prazos, histórico e horas, com nomes de pessoas reduzidos a iniciais.</p></dd></div><div><dt>Qualidade</dt><dd><ul class="stack"><li>Python (biblioteca padrão)</li></ul><p class="uso">Grava o retrato dentro do HTML e recalcula todos os indicadores de forma independente para conferir a tela.</p></dd></div></dl></section>
+<section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>v1 feita para apresentar no mesmo dia; v3 em produção com 6 iterações em 3 dias <span class="metodo metodo-estimado">estimado</span></p></section>
+<nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="painel-reuniao-projetos-pcp.html"><span>← Anterior · P-10</span>Painel da Reunião de Projetos do PCP</a><a class="proximo" href="pasta-modelo-projetos.html"><span>Próximo · P-12 →</span>Pasta-modelo de Projetos com IA</a></nav>
+</div>
 </main>
 <footer class="rodape">
-  <div class="interno">
-    <p class="rodape-nome">Luiz Gustavo de Castro</p>
-    <p>Atualizado em <span class="mono">2026-10-13</span>. Cada métrica indica se é medida, estimada ou meta.</p>
-  </div>
+<div class="container">
+<p class="rodape-nome">Luiz Gustavo de Castro</p>
+<p>Atualizado em 2026-10-13. Cada métrica indica se é medida, estimada ou meta.</p>
+<p>Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p>
+</div>
 </footer>
 </body>
 </html>

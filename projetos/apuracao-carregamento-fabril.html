@@ -3,56 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Apuração Mensal do Carregamento Fabril — Luiz Gustavo de Castro</title>
 <meta name="description" content="Aplicação que substitui montagem manual de pacote mensal por regra única e auditável.">
-<meta name="theme-color" content="#141821">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222222" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Apuração Mensal do Carregamento Fabril">
 <meta property="og:description" content="Aplicação que substitui montagem manual de pacote mensal por regra única e auditável.">
 <meta property="og:url" content="https://luizgscastro.github.io/projetos/apuracao-carregamento-fabril.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="topo">
-  <div class="interno topo-interno">
-    <a class="marca" href="../index.html"><span>Portfólio</span><span class="marca-nome">Luiz Gustavo de Castro</span></a>
-    <nav class="topo-nav" aria-label="Principal"><a class="nav-secao" href="../index.html#esteira">Destaques</a><a class="nav-secao" href="../index.html#projetos">Projetos</a><a class="botao-topo" href="https://github.com/luizgscastro" rel="me noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></nav>
-  </div>
+<div class="container topo-interno">
+<a class="marca" href="../index.html">Luiz Gustavo de Castro</a>
+<nav class="topo-nav" aria-label="Principal"><a href="../trabalhos.html">Trabalhos</a><a href="../index.html#o-que-faco">O que eu faço</a><a href="../index.html#trajetoria">Trajetória</a><a href="../index.html#contato">Contato</a></nav>
+<div class="topo-tema"><button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></div>
+</div>
 </header>
-<main id="conteudo">
-  <section class="case-hero" aria-labelledby="titulo-case">
-    <div class="faixa-grade" aria-hidden="true"></div>
-    <div class="esteira-brilho" aria-hidden="true"></div>
-    <div class="interno case-hero-interno">
-      <p class="voltar"><a href="../index.html#projetos">← Todos os projetos</a></p>
-      <p class="case-codigo"><span class="codigo">P-28</span><span class="sobrelinha">Automação e low-code</span></p>
-      <h1 id="titulo-case">Apuração Mensal do Carregamento Fabril</h1>
-      <p class="subtitulo">Aplicação que substitui montagem manual de pacote mensal por regra única e auditável.</p>
-      <ul class="selos" aria-label="Resumo do projeto">
-        <li>Delp Engenharia</li><li>set/2026 – set/2026</li>
-      </ul>
-    </div>
-  </section>
-  <div class="case">
-    <section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>PCP montava mensalmente pacote à mão: colava planilhas, calculava manualmente, criava slide — processo manual, propenso a erro.</p></section>
-    <section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Aplicação que troca a montagem manual do pacote mensal de carregamento fabril por uma regra única, visível e auditável. O usuário anexa os três arquivos do mês, e a aplicação reconhece cada um pelo conteúdo, não pelo nome. Um núcleo em Python calcula o efetivo apontante por fórmula parametrizada, confronta a demanda de horas com a capacidade e lista cada divergência entre as fontes com os dois valores e a origem. A aplicação nunca decide sozinha: o usuário escolhe, e tudo é recalculado na hora. A apresentação sai em .pptx A4 a partir do modelo aprovado, com tabelas nativas editáveis no lugar de imagens coladas, e a prévia na tela usa a mesma especificação do arquivo, para que o que se vê seja o que sai. A leitura fica atrás de uma porta de entrada única, então trocar arquivo por consulta direta mexe só nessa camada. Os dados de pessoas não saem da estação de quem opera e ficam fora do versionamento; os registros de uso identificam pessoas por matrícula, nunca por nome.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Do anexo à apresentação mensal</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Anexar os três arquivos</strong><span>Planilhas e PDF em qualquer ordem, reconhecidos pelo conteúdo.</span></li><li><strong>Ler e normalizar</strong><span>Cada leitor devolve dados, avisos e erros.</span></li><li><strong>Calcular o efetivo</strong><span>Fórmula única parametrizada, com a composição linha a linha.</span></li><li><strong>Conferir divergências</strong><span>Exemplo: fonte A indica 40 e fonte B indica 50; o usuário escolhe a origem.</span></li><li><strong>Gerar a apresentação</strong><span>Arquivo .pptx A4 com tabelas nativas, igual à prévia da tela.</span></li></ol></div></div><figcaption>Etapas da apuração com dados fictícios: a aplicação mostra cada divergência, e quem decide é o usuário. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
-    <section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>O PCP anexa os três arquivos do mês, em qualquer ordem. A aplicação identifica cada um pelas abas e colunas que encontra, não pelo nome do arquivo, e avisa o que estiver faltando.</li><li>Leitores dedicados extraem as planilhas com openpyxl e o PDF do painel com pdfplumber, que lê o texto já presente no arquivo, sem OCR. Cada leitor devolve dados normalizados, avisos e erros.</li><li>O núcleo calcula o efetivo apontante por uma fórmula única, que desconta ausências e alocações que não geram horas. Calendário, componentes da fórmula e limiares ficam num único módulo de configuração, não espalhados pelo código.</li><li>A demanda de horas das ordens de serviço é confrontada com a capacidade, efetivo vezes horas por pessoa no mês, e o saldo aparece lado a lado: um confronto que o pacote manual não mostrava.</li><li>As diferenças entre fontes viram pontos a conferir, com os dois valores e a origem. O usuário decide a origem de cada componente, e cada escolha recalcula o ciclo inteiro.</li><li>A prévia desenha os slides no mesmo A4 do arquivo final. Observações e ajustes editados na tela regravam o .pptx na hora, com tabelas nativas que a gerência pode copiar e editar.</li><li>Tudo roda na estação de quem opera, sem expor nada na rede. Os registros de uso trazem matrícula, nunca nome, e os dados pessoais ficam fora do versionamento.</li></ol></section>
-    <section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>9 de 11</strong> Números da apresentação mensal reproduzidos <span class="metodo metodo-medido">medido</span><span class="detalhe">A aplicação leu os arquivos reais do mês e recalculou os números da apresentação já aprovada; as duas diferenças são ajustes manuais do processo atual, não erro de leitura.</span></li><li><strong>14</strong> Divergências mapeadas no diagnóstico do processo <span class="metodo metodo-medido">medido</span><span class="detalhe">Cada divergência entre as fontes do mês foi numerada com evidência e virou regra de validação na proposta de solução, para nunca ser resolvida em silêncio.</span></li></ul><p class="qualitativo">Diagnóstico do processo, proposta de solução com arquitetura, modelo de dados e validações, e uma aplicação que lê os três arquivos, calcula e gera a apresentação completa. O fluxo foi refeito com o PCP: um assistente com muitos passos se mostrou mais lento que o processo manual e deu lugar a duas telas, anexar e gerar tudo, depois ajustar só o que estiver errado.</p></section>
-    <section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
-    <section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Interface</dt><dd><ul class="stack"><li>FastAPI</li><li>Jinja2</li></ul><p class="uso">Duas telas no navegador, servidas pela própria estação: anexar e gerar, depois conferir e ajustar com a prévia dos slides.</p></dd></div><div><dt>Leitura de dados</dt><dd><ul class="stack"><li>openpyxl</li><li>pdfplumber</li></ul><p class="uso">Leitores que reconhecem cada arquivo pelo conteúdo e extraem as planilhas e o PDF do painel sem OCR.</p></dd></div><div><dt>Cálculo e regras</dt><dd><ul class="stack"><li>Python</li></ul><p class="uso">Núcleo com a fórmula parametrizada do efetivo, o confronto entre demanda e capacidade e a lista de pontos a conferir; toda regra fica num único módulo de configuração.</p></dd></div><div><dt>Geração da apresentação</dt><dd><ul class="stack"><li>python-pptx</li><li>Pillow</li></ul><p class="uso">Slides A4 a partir do modelo aprovado, com tabelas nativas editáveis; prévia e arquivo saem da mesma especificação.</p></dd></div></dl></section>
-    <section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>~14 semanas estimadas até piloto; fase specify concluída <span class="metodo metodo-estimado">estimado</span></p></section>
-    <nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="site-academia.html"><span>← Anterior · P-27</span>Site para Academia</a><a class="proximo" href="orquestrador-institucional.html"><span>Próximo · P-29 →</span>Orquestrador Conversacional Institucional</a></nav>
-  </div>
+<main id="conteudo" tabindex="-1">
+<section class="case-topo" aria-labelledby="titulo-case">
+<div class="container">
+<p class="voltar"><a href="../trabalhos.html">← Todos os trabalhos</a></p>
+<p class="sobrelinha"><span class="case-codigo">P-29</span> · Automação e low-code</p>
+<h1 id="titulo-case">Apuração Mensal do Carregamento Fabril</h1>
+<p class="subtitulo">Aplicação que substitui montagem manual de pacote mensal por regra única e auditável.</p>
+<ul class="selos" aria-label="Resumo do projeto"><li>Delp Engenharia</li><li>set/2026 – set/2026</li></ul>
+</div>
+</section>
+<div class="container case">
+
+<section aria-labelledby="t-contexto"><h2 id="t-contexto">Contexto</h2><p>PCP montava mensalmente pacote à mão: colava planilhas, calculava manualmente, criava slide — processo manual, propenso a erro.</p></section>
+<section aria-labelledby="t-solucao"><h2 id="t-solucao">Solução</h2><p>Aplicação que troca a montagem manual do pacote mensal de carregamento fabril por uma regra única, visível e auditável. O usuário anexa os três arquivos do mês, e a aplicação reconhece cada um pelo conteúdo, não pelo nome. Um núcleo em Python calcula o efetivo apontante por fórmula parametrizada, confronta a demanda de horas com a capacidade e lista cada divergência entre as fontes com os dois valores e a origem. A aplicação nunca decide sozinha: o usuário escolhe, e tudo é recalculado na hora. A apresentação sai em .pptx A4 a partir do modelo aprovado, com tabelas nativas editáveis no lugar de imagens coladas, e a prévia na tela usa a mesma especificação do arquivo, para que o que se vê seja o que sai. A leitura fica atrás de uma porta de entrada única, então trocar arquivo por consulta direta mexe só nessa camada. Os dados de pessoas não saem da estação de quem opera e ficam fora do versionamento; os registros de uso identificam pessoas por matrícula, nunca por nome.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Do anexo à apresentação mensal</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Anexar os três arquivos</strong><span>Planilhas e PDF em qualquer ordem, reconhecidos pelo conteúdo.</span></li><li><strong>Ler e normalizar</strong><span>Cada leitor devolve dados, avisos e erros.</span></li><li><strong>Calcular o efetivo</strong><span>Fórmula única parametrizada, com a composição linha a linha.</span></li><li><strong>Conferir divergências</strong><span>Exemplo: fonte A indica 40 e fonte B indica 50; o usuário escolhe a origem.</span></li><li><strong>Gerar a apresentação</strong><span>Arquivo .pptx A4 com tabelas nativas, igual à prévia da tela.</span></li></ol></div></div><figcaption>Etapas da apuração com dados fictícios: a aplicação mostra cada divergência, e quem decide é o usuário. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></section>
+<section aria-labelledby="t-como"><h2 id="t-como">Como funciona</h2><ol class="passos"><li>O PCP anexa os três arquivos do mês, em qualquer ordem. A aplicação identifica cada um pelas abas e colunas que encontra, não pelo nome do arquivo, e avisa o que estiver faltando.</li><li>Leitores dedicados extraem as planilhas com openpyxl e o PDF do painel com pdfplumber, que lê o texto já presente no arquivo, sem OCR. Cada leitor devolve dados normalizados, avisos e erros.</li><li>O núcleo calcula o efetivo apontante por uma fórmula única, que desconta ausências e alocações que não geram horas. Calendário, componentes da fórmula e limiares ficam num único módulo de configuração, não espalhados pelo código.</li><li>A demanda de horas das ordens de serviço é confrontada com a capacidade, efetivo vezes horas por pessoa no mês, e o saldo aparece lado a lado: um confronto que o pacote manual não mostrava.</li><li>As diferenças entre fontes viram pontos a conferir, com os dois valores e a origem. O usuário decide a origem de cada componente, e cada escolha recalcula o ciclo inteiro.</li><li>A prévia desenha os slides no mesmo A4 do arquivo final. Observações e ajustes editados na tela regravam o .pptx na hora, com tabelas nativas que a gerência pode copiar e editar.</li><li>Tudo roda na estação de quem opera, sem expor nada na rede. Os registros de uso trazem matrícula, nunca nome, e os dados pessoais ficam fora do versionamento.</li></ol></section>
+<section aria-labelledby="t-resultado"><h2 id="t-resultado">Resultado</h2><ul class="resultado"><li><strong>9 de 11</strong> Números da apresentação mensal reproduzidos <span class="metodo metodo-medido">medido</span><span class="detalhe">A aplicação leu os arquivos reais do mês e recalculou os números da apresentação já aprovada; as duas diferenças são ajustes manuais do processo atual, não erro de leitura.</span></li><li><strong>14</strong> Divergências mapeadas no diagnóstico do processo <span class="metodo metodo-medido">medido</span><span class="detalhe">Cada divergência entre as fontes do mês foi numerada com evidência e virou regra de validação na proposta de solução, para nunca ser resolvida em silêncio.</span></li></ul><p class="qualitativo">Diagnóstico do processo, proposta de solução com arquitetura, modelo de dados e validações, e uma aplicação que lê os três arquivos, calcula e gera a apresentação completa. O fluxo foi refeito com o PCP: um assistente com muitos passos se mostrou mais lento que o processo manual e deu lugar a duas telas, anexar e gerar tudo, depois ajustar só o que estiver errado.</p></section>
+<section aria-labelledby="t-papel"><h2 id="t-papel">Meu papel</h2><p><strong>Autor</strong></p></section>
+<section aria-labelledby="t-stack"><h2 id="t-stack">Stack</h2><dl class="stack-grupos"><div><dt>Interface</dt><dd><ul class="stack"><li>FastAPI</li><li>Jinja2</li></ul><p class="uso">Duas telas no navegador, servidas pela própria estação: anexar e gerar, depois conferir e ajustar com a prévia dos slides.</p></dd></div><div><dt>Leitura de dados</dt><dd><ul class="stack"><li>openpyxl</li><li>pdfplumber</li></ul><p class="uso">Leitores que reconhecem cada arquivo pelo conteúdo e extraem as planilhas e o PDF do painel sem OCR.</p></dd></div><div><dt>Cálculo e regras</dt><dd><ul class="stack"><li>Python</li></ul><p class="uso">Núcleo com a fórmula parametrizada do efetivo, o confronto entre demanda e capacidade e a lista de pontos a conferir; toda regra fica num único módulo de configuração.</p></dd></div><div><dt>Geração da apresentação</dt><dd><ul class="stack"><li>python-pptx</li><li>Pillow</li></ul><p class="uso">Slides A4 a partir do modelo aprovado, com tabelas nativas editáveis; prévia e arquivo saem da mesma especificação.</p></dd></div></dl></section>
+<section aria-labelledby="t-esforco"><h2 id="t-esforco">Esforço</h2><p>~14 semanas estimadas até piloto; fase specify concluída <span class="metodo metodo-estimado">estimado</span></p></section>
+<nav class="case-navegacao" aria-label="Outros projetos"><a class="anterior" href="site-academia.html"><span>← Anterior · P-28</span>Site para Academia</a><a class="proximo" href="orquestrador-institucional.html"><span>Próximo · P-30 →</span>Orquestrador Conversacional Institucional</a></nav>
+</div>
 </main>
 <footer class="rodape">
-  <div class="interno">
-    <p class="rodape-nome">Luiz Gustavo de Castro</p>
-    <p>Atualizado em <span class="mono">2026-10-13</span>. Cada métrica indica se é medida, estimada ou meta.</p>
-  </div>
+<div class="container">
+<p class="rodape-nome">Luiz Gustavo de Castro</p>
+<p>Atualizado em 2026-10-13. Cada métrica indica se é medida, estimada ou meta.</p>
+<p>Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p>
+</div>
 </footer>
 </body>
 </html>

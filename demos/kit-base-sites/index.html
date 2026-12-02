@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Demonstração · Kit Base para Sites — Luiz Gustavo de Castro</title>
+<meta name="description" content="Edite nome, serviços e projetos, troque o tema e a ordem das seções: o site de exemplo se remonta só a partir dos três arquivos de dados.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script src="../../assets/tema.js"></script>
+<link rel="stylesheet" href="../../assets/demo.css">
+</head>
+<body>
+<a class="pular" href="#demo">Pular para a demonstração</a>
+
+<header class="faixa-demo secao-escura">
+<div class="faixa-interna">
+<p class="faixa-texto"><strong>Demonstração com dados fictícios.</strong> Simula o funcionamento; não é o sistema real. Nada do que você digita sai do navegador.</p>
+<nav class="faixa-nav" aria-label="Demonstração"><a href="../../projetos/kit-base-sites.html">Voltar ao case</a>
+<button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" hidden><span class="botao-tema-icone" aria-hidden="true"></span><span class="botao-tema-texto">Tema escuro</span></button>
+<button type="button" id="seguir-sistema" class="botao-link" hidden>Seguir o sistema</button></nav>
+</div>
+</header>
+<main id="demo" class="demo" tabindex="-1">
+<h1>Site montado só a partir da configuração</h1>
+<p class="demo-desc">Edite nome, serviços e projetos, troque o tema e a ordem das seções: o site de exemplo se remonta só a partir dos três arquivos de dados.</p>
+<details class="demo-roteiro"><summary>Roteiro sugerido</summary><ol class="roteiro"><li>Troque o nome e a chamada do estúdio na configuração.</li><li>Acrescente um serviço à lista de serviços.</li><li>Acrescente um projeto à lista de projetos.</li><li>Mude o tema: o site inteiro se repinta pelos tokens de cor.</li><li>Suba a seção de trabalhos, desmarque a seção sobre e confira os três arquivos.</li></ol></details>
+<noscript><div class="demo-sem-js"><p>Esta demonstração precisa de JavaScript. Abaixo, a ilustração estática do case.</p><figure class="ilustracao ilustracao-fluxo"><div class="janela"><div class="janela-barra"><span class="janela-pontos" aria-hidden="true"></span><span class="janela-titulo">Ilustração · Um site novo em três arquivos</span></div><div class="janela-corpo"><ol class="fluxo"><li><strong>Copiar o kit</strong><span>Ponto de partida com seções, temas e animações prontos.</span></li><li><strong>Editar a configuração</strong><span>Nome, contato, menu, tema e lista de seções do cliente.</span></li><li><strong>Preencher o conteúdo</strong><span>Projetos e serviços em dois arquivos de dados.</span></li><li><strong>Escolher o tema</strong><span>Um conjunto de tokens repinta o site inteiro.</span></li><li><strong>Gerar o site</strong><span>HTML estático, indexável e funcional sem JavaScript.</span></li></ol></div></div><figcaption>Passos para montar o site de um cliente fictício a partir do kit. <strong>Ilustração com dados fictícios.</strong></figcaption></figure></div></noscript>
+<!-- conteudo:inicio -->
+<div class="demo-grade">
+  <section class="cartao" aria-labelledby="t-config">
+    <h2 id="t-config">Configuração</h2>
+    <p class="nota-cartao">Nenhum texto mora dentro de componente: o site de exemplo sai só destes dados.</p>
+    <div class="campo"><label for="nome">Nome</label><input id="nome" type="text" maxlength="40" autocomplete="off"></div>
+    <div class="campo"><label for="cargo">Cargo</label><input id="cargo" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="campo"><label for="chamada">Chamada</label><input id="chamada" type="text" maxlength="90" autocomplete="off"></div>
+    <div class="painel-filtros" id="filtros"></div>
+    <fieldset class="opcoes-radio" id="secoes"><legend>Seções, na ordem do site</legend></fieldset>
+  </section>
+  <section class="cartao" aria-labelledby="t-dados">
+    <h2 id="t-dados">Serviços e projetos</h2>
+    <p class="nota-cartao">Cada lista é um arquivo de dados separado dos componentes.</p>
+    <div class="campo"><label for="novo-servico">Novo serviço</label><input id="novo-servico" type="text" maxlength="40" autocomplete="off"></div>
+    <div class="acoes"><button type="button" class="botao-demo-sec" id="mais-servico">Adicionar serviço</button></div>
+    <ul id="lista-servicos" class="bastidores-lista"></ul>
+    <div class="campo"><label for="novo-projeto">Novo projeto</label><input id="novo-projeto" type="text" maxlength="40" autocomplete="off"></div>
+    <div class="acoes"><button type="button" class="botao-demo-sec" id="mais-projeto">Adicionar projeto</button></div>
+    <ul id="lista-projetos" class="bastidores-lista"></ul>
+  </section>
+</div>
+<section class="cartao" aria-labelledby="t-site" id="secao-site" tabindex="-1">
+  <h2 id="t-site">Site de exemplo</h2>
+  <p class="nota-cartao" id="contagem" aria-live="polite"></p>
+  <div id="site"></div>
+</section>
+<section class="cartao" aria-labelledby="t-arquivos">
+  <h2 id="t-arquivos">Os 3 arquivos, como ficaram</h2>
+  <p class="nota-cartao">Trocar estes três arquivos é tudo o que um site novo pede.</p>
+  <h3>Configuração</h3>
+  <pre class="codigo-sql" id="arquivo-config" tabindex="0"></pre>
+  <h3>Serviços</h3>
+  <pre class="codigo-sql" id="arquivo-servicos" tabindex="0"></pre>
+  <h3>Projetos</h3>
+  <pre class="codigo-sql" id="arquivo-projetos" tabindex="0"></pre>
+</section>
+<!-- conteudo:fim -->
+</main>
+<footer class="rodape-demo"><p>Luiz Gustavo de Castro · Visual baseado no modelo DeveloperPortifolio, de Rafael Goulart (<a href="../../assets/LICENSE-DeveloperPortifolio.txt">licença MIT</a>).</p></footer>
+<script src="dados.js"></script>
+<script src="../../assets/demo-base.js"></script>
+<script src="../../assets/demo-chat.js"></script>
+<script src="../../assets/demo-painel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
